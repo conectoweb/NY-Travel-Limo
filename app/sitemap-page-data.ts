@@ -47,13 +47,20 @@ export const sitemapCategories: SitemapCategory[] = [
     category: "NYC Chauffeured Services",
     badge: "Services",
     description: "Specialized transportation solutions across the five boroughs, airports, and regional destinations.",
-    links: servicePages
-      .filter((page) => page.slug !== "contact-us")
-      .map((page) => ({
-        label: page.title,
-        href: `/${page.slug}`,
-        description: page.description,
-      })),
+    links: [
+      ...servicePages
+        .filter((page) => page.slug !== "contact-us")
+        .map((page) => ({
+          label: page.title,
+          href: `/${page.slug}`,
+          description: page.description,
+        })),
+      {
+        label: "MetLife Stadium Transportation",
+        href: "/metlife-stadium-transportation-from-nyc",
+        description: "Private chauffeur-driven SUVs and Sprinter Vans for group travel from NYC to MetLife Stadium.",
+      },
+    ],
   },
   {
     id: "travel-guides",

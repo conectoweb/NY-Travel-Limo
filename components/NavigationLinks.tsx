@@ -58,7 +58,10 @@ export default function NavigationLinks() {
   return (
     <nav ref={navRef} aria-label="Main navigation" className="hidden items-center gap-4 xl:gap-5 lg:flex">
       {navigation.map((item) => {
-        const active = pathname === item.href || (item.menu && item.menu.some((entry) => pathname === `/${entry.slug}`));
+        const active =
+          pathname === item.href ||
+          (item.menu && item.menu.some((entry) => pathname === `/${entry.slug}`)) ||
+          (item.href === "/services" && pathname === "/metlife-stadium-transportation-from-nyc");
         return (
           <div className="relative flex items-center gap-1" key={item.href}>
             <a
@@ -104,6 +107,18 @@ export default function NavigationLinks() {
                       </li>
                     );
                   })}
+                  {item.href === "/services" && (
+                    <li>
+                      <a
+                        aria-current={pathname === "/metlife-stadium-transportation-from-nyc" ? "page" : undefined}
+                        className="block px-1 py-2.5 text-base font-medium text-white transition-colors hover:text-brand-secondary focus-visible:text-brand-secondary aria-[current=page]:text-brand-secondary"
+                        href="/metlife-stadium-transportation-from-nyc"
+                        onClick={() => setOpenMenu(null)}
+                      >
+                        MetLife Stadium Transportation
+                      </a>
+                    </li>
+                  )}
                 </ul>
               </div>
               </>

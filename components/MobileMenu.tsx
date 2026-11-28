@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { PhoneLinks } from "@/components/PhoneLinks";
+import { PhoneLinks, useHidePhoneNumbers } from "@/components/PhoneLinks";
 
 type NavigationItem = {
   label: string;
@@ -15,6 +15,7 @@ export default function MobileMenu({ navigation }: { navigation: NavigationItem[
   const [open, setOpen] = useState(false);
   const [openSubmenu, setOpenSubmenu] = useState<string | null>(null);
   const pathname = usePathname();
+  const hidePhoneNumbers = useHidePhoneNumbers();
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -143,10 +144,12 @@ export default function MobileMenu({ navigation }: { navigation: NavigationItem[
               })}
             </ul>
           </nav>
-          <div className="mt-5 border-t border-white/20 pt-5 text-sm">
-            <p className="mb-3 text-xs font-bold uppercase tracking-wider text-white/70">Call us</p>
-            <PhoneLinks compact />
-          </div>
+          {hidePhoneNumbers ? null : (
+            <div className="mt-5 border-t border-white/20 pt-5 text-sm">
+              <p className="mb-3 text-xs font-bold uppercase tracking-wider text-white/70">Call us</p>
+              <PhoneLinks compact />
+            </div>
+          )}
       </div>
     </div>
   );

@@ -40,7 +40,18 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const services = servicePages.filter((service) => service.slug !== "contact-us");
+const serviceCardImages: Record<string, string> = {
+  "metlife-stadium-transportation-from-nyc": "/images/services/metlife-stadium-transportation-hero.webp",
+};
+
+const services = [
+  ...servicePages.filter((service) => service.slug !== "contact-us"),
+  {
+    slug: "metlife-stadium-transportation-from-nyc",
+    title: "MetLife Stadium Transportation",
+    description: "Private chauffeur-driven SUVs and Sprinter Vans for group travel from NYC to MetLife Stadium.",
+  },
+];
 
 export default function ServicesPage() {
   return (
@@ -120,7 +131,7 @@ export default function ServicesPage() {
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                         fill
                         sizes="(max-width: 1024px) 100vw, 33vw"
-                        src={image ? `/images/${image.expectedImage}` : "/images/services/private-transportation.webp"}
+                        src={serviceCardImages[service.slug] ?? (image ? `/images/${image.expectedImage}` : "/images/services/private-transportation.webp")}
                       />
                       <span className="absolute bottom-3 left-3 rounded-full border border-white/30 bg-brand-accent/90 px-3 py-1.5 text-xs font-semibold text-white">
                         SERVICE {String(index + 1).padStart(2, "0")}

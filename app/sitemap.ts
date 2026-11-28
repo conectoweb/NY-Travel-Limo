@@ -12,6 +12,7 @@ const publicPages = [
   "/gallery",
   "/sitemap",
   "/contact-us",
+  "/metlife-stadium-transportation-from-nyc",
   "/privacy-policy",
   "/cookie-policy",
   "/terms-and-conditions",
