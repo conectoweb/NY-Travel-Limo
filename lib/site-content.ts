@@ -214,7 +214,7 @@ export const servicePages: DetailPage[] = [
       {
         heading: "Request a transportation quote",
         paragraphs: [
-          "Use the Contact Us quote form to share your trip details, or open our reservation platform to arrange an airport transfer, business itinerary, group trip, wedding or special event.",
+          "Use the Contact Us quote form to share your trip details, or open our reservation platform to arrange an airport transfer, business itinerary, group trip, wedding or special event. For stadium and concert groups, see [MetLife Stadium transportation from NYC](/metlife-stadium-transportation-from-nyc).",
         ],
         bullets: [
           "+1516-256-2892",
@@ -244,7 +244,7 @@ export const servicePages: DetailPage[] = [
         heading: "Airport transfers planned around your flight schedule",
         paragraphs: [
           "Whether arriving on an international flight at JFK or departing for business through Newark (EWR) or LaGuardia (LGA), NY Travel Limo delivers dependable, private airport transfers across all five NYC boroughs and New Jersey. Your dedicated chauffeur handles city traffic, bridge crossings, and terminal access so you can travel without stress.",
-          "Traveling with colleagues or substantial luggage? Our [Mercedes-Benz Sprinter van rental](/sprinter-van-rental-with-driver-new-york-nyc) accommodates 10 to 14 passengers with ample cargo space. [Private executive SUVs](/luxury-suv-rental-nyc) and [stretch limousines](/lincoln-stretch-limo-rental-nyc) provide sophisticated options for individuals and executive parties. Connecting to a cruise? Inquire about our [cruise terminal transfers in New York](/cruise-terminal-transportation-services-in-new-york-with-driver).",
+          "Traveling with colleagues or substantial luggage? Our [Mercedes-Benz Sprinter van rental](/sprinter-van-rental-with-driver-new-york-nyc) accommodates 10 to 14 passengers with ample cargo space. [Private executive SUVs](/luxury-suv-rental-nyc) and [stretch limousines](/lincoln-stretch-limo-rental-nyc) provide sophisticated options for individuals and executive parties. Connecting to a cruise? Inquire about our [cruise terminal transfers in New York](/cruise-terminal-transportation-services-in-new-york-with-driver). Groups continuing from an airport arrival to a stadium event can review [MetLife Stadium transportation from NYC](/metlife-stadium-transportation-from-nyc).",
         ],
         bullets: [
           "John F. Kennedy International Airport (JFK)",
@@ -738,6 +738,7 @@ export const servicePages: DetailPage[] = [
           "[Wedding guest shuttles and bridal party transit](/luxury-wedding-transportation-in-nyc-with-chauffeur-driven-sprinter-vans)",
           "Dignified [funeral family transportation](/funeral-transportation-services-nyc-dignified-professional) across all five NYC boroughs",
           "[Private NYC sightseeing tours](/new-york-city-tour-with-professional-chauffeurs) and countryside [wine tours](/wine-tours-transportation-service-from-new-york)",
+          "Private group rides from NYC hotels and airports to [MetLife Stadium](/metlife-stadium-transportation-from-nyc)",
         ],
       },
       {
@@ -1144,7 +1145,7 @@ export const blogArticles: BlogArticle[] = [
           "Weddings and Celebrations: Shuttling bridal parties, family members, and out-of-town guests between hotels, ceremonial venues, scenic photography locations like Central Park or DUMBO, and evening receptions ([review wedding transportation](/luxury-wedding-transportation-in-nyc-with-chauffeur-driven-sprinter-vans)).",
           "Cruise Terminal Transfers: Transporting cruise groups with abundant luggage between regional airports or Manhattan hotels and the Manhattan Cruise Terminal on the West Side, Brooklyn Cruise Terminal in Red Hook, or Cape Liberty in Bayonne, NJ ([see cruise terminal transportation](/cruise-terminal-transportation-services-in-new-york-with-driver)).",
           "Dignified Memorial Services: Providing quiet, unified travel for families attending funeral services, places of worship, and cemetery ceremonies ([explore funeral transportation](/funeral-transportation-services-nyc-dignified-professional)).",
-          "Regional Day Excursions: Arranging group outings to sporting events at Yankee Stadium or Citi Field, Broadway performances, or full-day [Long Island wine tours](/wine-tours-transportation-service-from-new-york).",
+          "Regional Day Excursions: Arranging group outings to sporting events at Yankee Stadium, Citi Field or [MetLife Stadium from NYC](/metlife-stadium-transportation-from-nyc), Broadway performances, or full-day [Long Island wine tours](/wine-tours-transportation-service-from-new-york).",
         ],
       },
       {
@@ -1648,7 +1649,7 @@ export const blogArticles: BlogArticle[] = [
         heading: "When a Chauffeur-Driven Sprinter Van Makes Sense",
         paragraphs: [
           "For groups of 8 to 14 passengers, a chauffeur-driven Mercedes-Benz Sprinter van is the premier solution for NYC group travel. High-roof Sprinters offer over six feet of standing headroom, leather seating, climate vents, device chargers, and a large cargo bay for luggage.",
-          "Booking a [Sprinter van rental with driver in New York](/sprinter-van-rental-with-driver-new-york-nyc) is ideal for arrivals at JFK, LaGuardia, or Newark, keeping your whole party and baggage in one ride. It is also perfect for corporate roadshows, weddings, and curated [wine tasting tours from New York](/blog/the-10-best-wine-tasting-tours-in-new-york) to Long Island.",
+          "Booking a [Sprinter van rental with driver in New York](/sprinter-van-rental-with-driver-new-york-nyc) is ideal for arrivals at JFK, LaGuardia, or Newark, keeping your whole party and baggage in one ride. It is also perfect for corporate roadshows, weddings, stadium trips such as [MetLife Stadium transportation from NYC](/metlife-stadium-transportation-from-nyc), and curated [wine tasting tours from New York](/blog/the-10-best-wine-tasting-tours-in-new-york) to Long Island.",
           "NY Travel Limo provides upfront, all-inclusive pricing. Check our [rates page](/rates) to compare private group transit with multiple rideshares, or [contact our reservations team](/contact-us) for a personalized itinerary quote.",
         ],
         bullets: [
@@ -2033,7 +2034,7 @@ export const blogArticles: BlogArticle[] = [
         paragraphs: [
           "Autumn events attract hundreds of thousands of out-of-town visitors, causing heavy surge pricing on rideshare apps and packed subway platforms. For groups of 8 to 14 people, splitting into multiple vehicles risks separated travelers and delayed arrival times.",
           "A private chauffeur service guarantees that your entire group travels together seamlessly. Your professional chauffeur monitors city traffic, navigates parade detour routes, and provides reliable door-to-door transit between your hotel, convention venues, Central Park, and evening dinners.",
-          "Our luxury [Sprinter van rental with driver in New York](/sprinter-van-rental-with-driver-new-york-nyc) offers comfortable leather seating, climate control, and dedicated luggage space. Check our transparent pricing on our [rates page](/rates), and [contact our reservations team](/contact-us) to book your October group transportation.",
+          "Our luxury [Sprinter van rental with driver in New York](/sprinter-van-rental-with-driver-new-york-nyc) offers comfortable leather seating, climate control, and dedicated luggage space. Groups heading to East Rutherford can also review [MetLife Stadium transportation from NYC](/metlife-stadium-transportation-from-nyc). Check our transparent pricing on our [rates page](/rates), and [contact our reservations team](/contact-us) to book your October group transportation.",
         ],
         bullets: [
           "Stress-Free Event Transfers: Direct drop-offs and pickups tailored around major convention and parade schedules.",

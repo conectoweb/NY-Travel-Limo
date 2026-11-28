@@ -333,7 +333,7 @@ export default function FleetPage() {
               <div className="rounded-2xl border border-brand-primary/15 bg-brand-soft p-8">
                 <h3 className="text-xl font-bold text-brand-dark">Need Immediate Fleet Assistance?</h3>
                 <p className="mt-3 text-sm leading-6 text-brand-muted">
-                  Our reservation specialists are on call 24/7 to answer fleet questions, discuss multi-vehicle corporate bookings, or schedule airport transfers.
+                  Our reservation specialists are on call 24/7 to answer fleet questions, discuss multi-vehicle corporate bookings, or schedule airport transfers. For stadium groups, see <a className="font-semibold text-brand-accent underline decoration-brand-secondary underline-offset-4" href="/metlife-stadium-transportation-from-nyc">MetLife Stadium transportation from NYC</a>.
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <QuoteLink className="min-h-12 px-6 text-sm" label="Request a Quote Online" />

@@ -8,6 +8,7 @@ const fleetLinks = [
   { label: "Lincoln Stretch Limousines", href: "/lincoln-stretch-limo-rental-nyc" },
   { label: "Hourly Chauffeur Service", href: "/transportation-by-hours-in-new-york" },
   { label: "Group Transportation NYC", href: "/group-transportation-in-new-york-near-me" },
+  { label: "MetLife Stadium Transportation", href: "/metlife-stadium-transportation-from-nyc" },
   { label: "Explore Our Fleet", href: "/fleet" },
 ];
 

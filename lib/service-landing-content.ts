@@ -70,6 +70,7 @@ export const serviceLandingContent: Record<string, ServiceLandingContent> = {
       "List multi-stop itineraries in sequential order with scheduled arrival times and anticipated waiting periods.",
       "Book an [as-directed hourly charter](/transportation-by-hours-in-new-york) if your schedule requires vehicle standby between meetings or venue events.",
       "Review published baseline pricing on our [rates page](/rates) and reserve 24 to 48 hours in advance for peak corporate and holiday dates.",
+      "Groups heading to a stadium event can review [MetLife Stadium Transportation](/metlife-stadium-transportation-from-nyc) for private SUV and Sprinter options from NYC.",
     ],
     midCtaHeading: "Need a Mercedes Sprinter Van with Driver in NYC?",
     midCtaDescription:
@@ -156,6 +157,7 @@ export const serviceLandingContent: Record<string, ServiceLandingContent> = {
       "Double-check your airport: John F. Kennedy (JFK), LaGuardia (LGA), or Newark Liberty (EWR).",
       "Confirm flight numbers and scheduled arrival times when submitting your request.",
       "Note that specific complimentary waiting times (grace periods) and live flight-tracking policies should be confirmed directly with NY Travel Limo when booking.",
+      "If the group continues from the airport to a stadium event, review [MetLife Stadium Transportation](/metlife-stadium-transportation-from-nyc).",
     ],
     midCtaHeading: "Ready to Book Your NYC Airport Transfer?",
     midCtaDescription:
@@ -199,7 +201,7 @@ export const serviceLandingContent: Record<string, ServiceLandingContent> = {
     journeyHeading: "Keep the business itinerary easy to follow",
     journey: ["Put meeting addresses in the order you expect to visit them.", "Include appointment start times and any known waiting periods.", "Tell the team whether the ride is one-way, round-trip or planned for multiple stops."],
     planningHeading: "A useful checklist for business travel",
-    planningTips: ["Provide the travel date and a reliable trip contact.", "Separate each passenger pickup or meeting address in the itinerary.", "If timing may change, explain the schedule constraints when requesting a quote."],
+    planningTips: ["Provide the travel date and a reliable trip contact.", "Separate each passenger pickup or meeting address in the itinerary.", "If timing may change, explain the schedule constraints when requesting a quote.", "For a stadium outing, review [MetLife Stadium Transportation](/metlife-stadium-transportation-from-nyc)."],
     midCtaHeading: "Have a meeting schedule to coordinate?",
     midCtaDescription: "Share the full sequence of locations to request a quote for your business itinerary.",
     faqs: [
@@ -542,7 +544,7 @@ export const serviceLandingContent: Record<string, ServiceLandingContent> = {
     journeyHeading: "Make group pickups easier to understand",
     journey: ["Identify whether everyone boards at one location or several.", "Put each pickup and destination in the order needed.", "Note event or flight times that affect when the group should arrive."],
     planningHeading: "Group travel details to gather",
-    planningTips: ["Use a confirmed passenger count and include children where relevant.", "Estimate the number and size of bags, not just the people.", "If several pickup addresses are involved, list a contact or group lead for coordination."],
+    planningTips: ["Use a confirmed passenger count and include children where relevant.", "Estimate the number and size of bags, not just the people.", "If several pickup addresses are involved, list a contact or group lead for coordination.", "Stadium groups can review [MetLife Stadium Transportation](/metlife-stadium-transportation-from-nyc)."],
     midCtaHeading: "Traveling with a group?",
     midCtaDescription: "Send the passenger count, luggage needs and shared itinerary to request a quote.",
     faqs: [

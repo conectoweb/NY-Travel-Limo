@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
-import { PhoneLinks } from "@/components/PhoneLinks";
+import { PhoneLinks, useHidePhoneNumbers } from "@/components/PhoneLinks";
 import MobileMenu from "@/components/MobileMenu";
 import NavigationLinks from "@/components/NavigationLinks";
 import { reservationUrl } from "@/lib/site-links";
@@ -23,6 +23,7 @@ const mobileNavigation = [
       { label: "Point-to-Point Transportation", href: "/point-to-point-transportation-service-in-new-york" },
       { label: "Wine Tours", href: "/wine-tours-transportation-service-from-new-york" },
       { label: "Group Transportation", href: "/group-transportation-in-new-york-near-me" },
+      { label: "MetLife Stadium Transportation", href: "/metlife-stadium-transportation-from-nyc" },
       { label: "Funeral Transportation", href: "/funeral-transportation-services-nyc-dignified-professional" },
     ],
   },
@@ -76,6 +77,7 @@ export function ReservationLink({
 }
 
 export default function Header() {
+  const hidePhoneNumbers = useHidePhoneNumbers();
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
@@ -101,10 +103,12 @@ export default function Header() {
             <span aria-hidden="true" className="mr-1 text-brand-secondary">✦</span>
             instant quote — no commitment
           </p>
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
-            <span className="text-white/65">Call:</span>
-            <PhoneLinks />
-          </div>
+          {hidePhoneNumbers ? null : (
+            <div className="flex flex-wrap justify-center gap-x-4 gap-y-1">
+              <span className="text-white/65">Call:</span>
+              <PhoneLinks />
+            </div>
+          )}
         </div>
       </div>
 
