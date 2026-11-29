@@ -337,12 +337,6 @@ export default function FleetPage() {
                 </p>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <QuoteLink className="min-h-12 px-6 text-sm" label="Request a Quote Online" />
-                  <a
-                    className="inline-flex min-h-12 items-center justify-center rounded-full border border-brand-accent bg-brand-accent px-6 text-sm font-bold text-white transition hover:bg-brand-primary"
-                    href="tel:5162562892"
-                  >
-                    Call (516) 256-2892
-                  </a>
                 </div>
               </div>
             </div>

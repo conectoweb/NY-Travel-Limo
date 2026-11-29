@@ -81,12 +81,6 @@ function MidPageCTA({ content }: { content: ServiceLandingContent }) {
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <QuoteLink className="min-h-12" label="Request a Quote" />
-          <a
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 text-sm font-bold text-white transition hover:bg-white hover:text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary"
-            href="tel:5162562892"
-          >
-            Call (516) 256-2892
-          </a>
         </div>
       </div>
     </section>

@@ -274,12 +274,6 @@ export default function ServicesPage() {
                   >
                     Request a Service Quote
                   </a>
-                  <a
-                    className="inline-flex min-h-11 items-center justify-center rounded-full border border-brand-accent bg-transparent px-6 text-sm font-bold text-brand-accent transition hover:bg-brand-accent hover:text-white"
-                    href="tel:5162562892"
-                  >
-                    Call (516) 256-2892
-                  </a>
                 </div>
               </div>
             </div>

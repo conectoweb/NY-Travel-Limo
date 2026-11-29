@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: process.cwd(),
+  transpilePackages: ["use-webmcp-tool"],
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 31536000,
