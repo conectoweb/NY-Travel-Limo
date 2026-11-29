@@ -2,6 +2,12 @@
 
 import { useWebMCP } from "use-webmcp-tool";
 
+type WebMCPDocument = Document & {
+  modelContext?: {
+    registerTool?: unknown;
+  };
+};
+
 const CONTACT_INFO = {
   company: "NY Travel Limo",
   phonePrimary: "+1 516-256-2892",
@@ -57,29 +63,62 @@ const SERVICE_OPTIONS = [
   },
 ] as const;
 
+function supportsWebMCP() {
+  if (typeof window === "undefined") return false;
+
+  const modelContext = (document as WebMCPDocument).modelContext;
+
+  return typeof modelContext?.registerTool === "function";
+}
+
 export default function WebMCPTools() {
+  const enabled = supportsWebMCP();
+
   useWebMCP({
     name: "get_ny_travel_limo_contact_info",
     description: "Returns NY Travel Limo public contact details and contact page URL.",
-    annotations: { readOnlyHint: true },
+    inputSchema: {
+      type: "object",
+      properties: {},
+    },
     execute: () => CONTACT_INFO,
+    annotations: {
+      readOnlyHint: true,
+    },
+    enabled,
   });
 
   useWebMCP({
     name: "get_transportation_service_options",
     description:
       "Returns the public New York private transportation service categories available from NY Travel Limo.",
-    annotations: { readOnlyHint: true },
+    inputSchema: {
+      type: "object",
+      properties: {},
+    },
     execute: () => SERVICE_OPTIONS,
+    annotations: {
+      readOnlyHint: true,
+    },
+    enabled,
   });
 
   useWebMCP({
     name: "go_to_contact_us",
-    description: "Navigates the visitor to the NY Travel Limo contact page to request a quote.",
+    description:
+      "Navigates the visitor to the NY Travel Limo contact page to request a transportation quote.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+    },
     execute: () => {
       window.location.assign("/contact-us");
-      return { navigatedTo: "/contact-us" };
+
+      return {
+        navigatedTo: "https://www.nytravellimo.com/contact-us",
+      };
     },
+    enabled,
   });
 
   return null;

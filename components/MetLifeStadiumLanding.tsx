@@ -240,7 +240,6 @@ export default function MetLifeStadiumLanding() {
             </p>
             <div className="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center">
               <QuoteLink className="min-h-14 px-8 text-base" label="Request Game-Day Transportation" />
-              <ContactCta className="min-h-14 px-8 text-base" />
             </div>
             <p className="mt-6 text-xs font-medium tracking-wide text-white/75">
               Private chauffeur service • Group-friendly vehicles • Pickup and return planning

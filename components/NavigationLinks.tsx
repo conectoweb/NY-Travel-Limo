@@ -2,30 +2,43 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { fleetOptions, servicePages } from "@/lib/site-content";
+import { fleetOptions } from "@/lib/site-content";
+
+const primaryServicesMenu = [
+  {
+    title: "Airport Transportation",
+    slug: "airport-transportation-services-in-nyc-with-professional-chauffeurs",
+  },
+  {
+    title: "Sprinter Van Rental with Driver",
+    slug: "sprinter-van-rental-with-driver-new-york-nyc",
+  },
+  {
+    title: "Corporate Transportation",
+    slug: "corporate-transportation-service-with-driver-in-new-york",
+  },
+  {
+    title: "Group Transportation",
+    slug: "group-transportation-in-new-york-near-me",
+  },
+  {
+    title: "Hourly Transportation",
+    slug: "transportation-by-hours-in-new-york",
+  },
+  {
+    title: "Point-to-Point Transportation",
+    slug: "point-to-point-transportation-service-in-new-york",
+  },
+];
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/services", menu: servicePages.filter((page) => page.slug !== "contact-us") },
+  { label: "Services", href: "/services", menu: primaryServicesMenu },
   { label: "Fleet", href: "/fleet", menu: fleetOptions.map((vehicle) => ({ title: vehicle.title, slug: vehicle.href.slice(1) })) },
   { label: "Rates", href: "/rates" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "Blog", href: "/blog" },
 ];
-
-const serviceLabels: Record<string, string> = {
-  "airport-transportation-services-in-nyc-with-professional-chauffeurs": "Airport Transportation",
-  "corporate-transportation-service-with-driver-in-new-york": "Corporate Transportation",
-  "roadshow-transportation-nyc": "Roadshow Transportation",
-  "cruise-terminal-transportation-services-in-new-york-with-driver": "Cruise Terminal Transportation",
-  "luxury-wedding-transportation-in-nyc-with-chauffeur-driven-sprinter-vans": "Wedding Transportation",
-  "transportation-by-hours-in-new-york": "Hourly Transportation Services",
-  "new-york-city-tour-with-professional-chauffeurs": "Private NYC Tours",
-  "point-to-point-transportation-service-in-new-york": "Point-to-Point Transportation",
-  "wine-tours-transportation-service-from-new-york": "Wine Tour Transportation",
-  "group-transportation-in-new-york-near-me": "Group Transportation",
-  "funeral-transportation-services-nyc-dignified-professional": "Funeral Transportation",
-};
 
 export default function NavigationLinks() {
   const pathname = usePathname();
@@ -87,13 +100,11 @@ export default function NavigationLinks() {
                 </svg>
               </button>
               <div id={`desktop-menu-${item.href.slice(1)}`} hidden={openMenu !== item.href} className="absolute left-0 top-full z-50 w-max min-w-[21rem] max-w-[min(28rem,90vw)] rounded-b-2xl border-t-[3px] border-brand-secondary bg-brand-accent px-5 py-4 shadow-xl">
-                <ul className="max-h-[min(70vh,32rem)] space-y-0.5 overflow-y-auto">
+                <ul className="space-y-0.5">
                   {item.menu.map((entry) => {
                     const slug = "slug" in entry ? entry.slug : "";
-                    const href = item.href === "/fleet" ? `/${slug}` : `/${slug}`;
-                    const label = item.href === "/fleet"
-                      ? entry.title
-                      : serviceLabels[slug] ?? entry.title;
+                    const href = `/${slug}`;
+                    const label = entry.title;
                     return (
                       <li key={href}>
                         <a
