@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import CookieConsent from "@/components/CookieConsent";
+import WebMCPTools from "@/components/WebMCPTools";
 import { isPublicSiteRequest, siteUrl } from "@/lib/seo";
 import { organizationSchema } from "@/lib/schema";
 import "./globals.css";
@@ -61,6 +62,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         </Script>
         {children}
         <CookieConsent />
+        <WebMCPTools />
       </body>
     </html>
   );
