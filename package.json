@@ -9,7 +9,7 @@
     "test": "node --test lib/spam-filter.test.mjs"
   },
   "dependencies": {
-    "mysql2": "^3.24.6",
+    "mysql2": "^3.26.1",
     "next": "^15.5.28",
     "react": "19.1.1",
     "react-dom": "19.1.1",
