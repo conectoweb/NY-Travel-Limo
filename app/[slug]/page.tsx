@@ -32,7 +32,7 @@ export async function generateMetadata({
     title: pageTitle,
     description: page.description,
     alternates: {
-      canonical: `/${page.slug}`,
+      canonical: url,
     },
     openGraph: {
       title: pageTitle,

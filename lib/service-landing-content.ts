@@ -22,7 +22,7 @@ export const serviceLandingContent: Record<string, ServiceLandingContent> = {
     introHeading: "Executive Mercedes Sprinter Van Rental with Driver in NYC",
     audienceHeading: "Chauffeur-Driven Group & Corporate Transportation",
     audience:
-      "NY Travel Limo provides premier [Mercedes-Benz Sprinter van rentals](/sprinter-van-rental-with-driver-new-york-nyc) with professional, licensed chauffeurs across New York City and New Jersey. We operate exclusively as a professional chauffeur service and do not offer self-drive vehicle rentals. Whether you need an executive Sprinter van chauffeur for Manhattan meetings, airport transfers to JFK, LGA, or EWR, or a luxurious Sprinter limo in NYC for a wedding or gala, our high-roof vans keep your entire group traveling comfortably together. Review our transparent [rates and charter pricing](/rates) or [request a quote](/contact-us) today.",
+      "NY Travel Limo provides premier Mercedes-Benz Sprinter van rental with driver in New York City and New Jersey. We operate exclusively as a professional chauffeur service and do not offer self-drive vehicle rentals. Whether you need [corporate transportation](/corporate-transportation-service-with-driver-in-new-york) for Manhattan meetings, [airport transportation](/airport-transportation-services-in-nyc-with-professional-chauffeurs) to JFK, LGA, or EWR, coordinated [group transportation](/group-transportation-in-new-york-near-me), or [hourly charters](/transportation-by-hours-in-new-york) for weddings and private events, our high-roof vans keep your group together. Review our transparent [rates](/rates) or [contact us](/contact-us) today.",
     benefits: [
       {
         title: "Chauffeur-Driven Exclusivity",
@@ -59,10 +59,10 @@ export const serviceLandingContent: Record<string, ServiceLandingContent> = {
     ],
     journeyHeading: "Popular Chauffeur-Driven NYC Sprinter Itineraries",
     journey: [
-      "Executive roadshows and investor conferences connecting Wall Street, Midtown Manhattan, and regional corporate campuses.",
-      "Coordinated group airport transfers to JFK, LaGuardia (LGA), and Newark (EWR) with automated flight tracking and curbside baggage assistance.",
-      "VIP shuttles for weddings, galas, and private family gatherings across all five NYC boroughs and New Jersey venues.",
-      "Dedicated hourly as-directed charters for client entertainment, multi-stop shopping on Fifth Avenue, and private New York excursions.",
+      "Executive [corporate transportation](/corporate-transportation-service-with-driver-in-new-york) and investor roadshows connecting Wall Street, Midtown Manhattan, and regional corporate campuses.",
+      "Coordinated [airport transportation](/airport-transportation-services-in-nyc-with-professional-chauffeurs) to JFK, LaGuardia (LGA), and Newark (EWR) with automated flight tracking and curbside baggage assistance.",
+      "VIP [group transportation](/group-transportation-in-new-york-near-me) for weddings, galas, and private family events across all five NYC boroughs and New Jersey venues.",
+      "Dedicated [hourly as-directed charters](/transportation-by-hours-in-new-york) for client entertainment, multi-stop shopping on Fifth Avenue, and private New York excursions.",
     ],
     planningHeading: "Tips for Booking a Sprinter Van with Driver in NYC",
     planningTips: [
