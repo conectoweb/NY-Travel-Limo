@@ -22,7 +22,7 @@ export type DetailPage = {
 export const fleetPages: DetailPage[] = [
   {
     slug: "sprinter-van-rental-with-driver-new-york-nyc",
-    title: "Mercedes-Benz Sprinter Van Rental with Driver in NYC",
+    title: "Sprinter Van Rental with Driver in New York City",
     seoTitle: "Sprinter Van Rental with Driver NYC | Instant Quote 24/7",
     description:
       "Rent a 10-14 passenger Mercedes Sprinter Van with private chauffeur in NYC. Ideal for JFK, LGA & EWR transfers, corporate travel & groups. Book online today.",
