@@ -22,13 +22,13 @@ export type DetailPage = {
 export const fleetPages: DetailPage[] = [
   {
     slug: "sprinter-van-rental-with-driver-new-york-nyc",
-    title: "Sprinter Van Rental with Driver in New York City",
-    seoTitle: "Sprinter Van Rental with Driver NYC | Instant Quote 24/7",
+    title: "Sprinter Van Rental with Driver in New York City, NYC",
+    seoTitle: "Sprinter Van Rental with Driver NYC ⭐️ 4.9/5 | Luxury Mercedes | 24/7",
     description:
       "Rent a 10-14 passenger Mercedes Sprinter Van with private chauffeur in NYC. Ideal for JFK, LGA & EWR transfers, corporate travel & groups. Book online today.",
     eyebrow: "Chauffeur-Driven Group Travel",
     intro:
-      "NY Travel Limo provides premier Mercedes-Benz Sprinter van rental with driver in NYC. Every charter is operated exclusively by an experienced, licensed professional chauffeur—we do not offer self-drive rentals. Ideal for corporate roadshows, group airport transfers (JFK, LGA, EWR), weddings, and private VIP events across Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and New Jersey. Explore our [transparent rates](/rates) or [request a custom quote](/contact-us) today.",
+      "NY Travel Limo provides Mercedes-Benz Sprinter van rental with driver in NYC. Each ride is handled by an experienced, licensed chauffeur; we do not offer self-drive rentals. Our service is ideal for corporate roadshows, group airport transfers to and from JFK, LaGuardia, and Newark, weddings, and private VIP events. We serve Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and New Jersey. Explore our [transparent rates](/rates) or [request a custom quote](/contact-us) today.",
     sections: [
       {
         heading: "Chauffeur-driven Mercedes Sprinter vans for NYC group travel",

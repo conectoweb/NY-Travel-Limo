@@ -15,10 +15,10 @@ export async function generateMetadata(): Promise<Metadata> {
     robots: isPublicSite
       ? { index: true, follow: true }
       : {
-          index: false,
-          follow: false,
-          googleBot: { index: false, follow: false },
-        },
+        index: false,
+        follow: false,
+        googleBot: { index: false, follow: false },
+      },
   };
 }
 
@@ -31,11 +31,19 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <Script
+        id="trustindex-loader"
+        src="https://cdn.trustindex.io/loader.js"
+        strategy="afterInteractive"
+      />
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-        />
+        <head>
+          <Script
+            id="trustindex-loader"
+            src="https://cdn.trustindex.io/loader.js"
+            strategy="afterInteractive"
+          />
+        </head>
         {/* Google Tag Manager (noscript) — must be immediately after <body> opens */}
         <noscript>
           <iframe

@@ -5,6 +5,7 @@ import Header, { QuoteLink, ReservationLink } from "@/components/Header";
 import Reviews from "@/components/Reviews";
 import { isPublicSiteRequest, siteUrl } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
+import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 
 export const revalidate = 86400;
 
@@ -510,7 +511,7 @@ export default function RatesPage() {
           </div>
         </section>
 
-        <Reviews />
+        <GoogleReviewsWidget />
 
         <section aria-labelledby="rates-cta-title" className="border-t-4 border-brand-secondary bg-brand-accent px-5 py-16 text-white sm:px-8 sm:py-20">
           <div className="mx-auto flex max-w-content flex-col gap-8 md:flex-row md:items-center md:justify-between">

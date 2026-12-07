@@ -197,7 +197,7 @@ export default function ServiceLanding({
       <section aria-labelledby="service-benefits-title" className="section-pad bg-brand-soft">
         <div className="mx-auto max-w-content">
           <p className="eyebrow mb-4">A considered ride</p>
-          <h2 className="section-heading text-3xl sm:text-5xl" id="service-benefits-title">Make the trip easier to coordinate.</h2>
+          <h2 className="section-heading text-3xl sm:text-5xl" id="service-benefits-title">Private Sprinter Van Service for Coordinated Group Travel</h2>
           <BenefitCards items={content.benefits} />
         </div>
       </section>
@@ -206,7 +206,7 @@ export default function ServiceLanding({
         <div className="mx-auto max-w-content">
           <div className="max-w-2xl">
             <p className="eyebrow mb-4">From itinerary to reservation</p>
-            <h2 className="section-heading text-3xl sm:text-5xl" id="service-steps-title">A clear way to arrange your ride.</h2>
+            <h2 className="section-heading text-3xl sm:text-5xl" id="service-steps-title">How to Book a Sprinter Van With Driver in NYC</h2>
           </div>
           <ol className="mt-10 grid gap-0 border-y border-brand-text/15 md:grid-cols-3 md:divide-x md:divide-brand-text/15">
             {content.steps.map((step, index) => (
@@ -311,7 +311,7 @@ export default function ServiceLanding({
                 className="section-heading text-3xl font-extrabold sm:text-4xl lg:text-[2.6rem] leading-[1.1] text-brand-dark"
                 id="sprinter-14-passenger-van-nyc"
               >
-                14 Passenger Sprinter Van Rental With Driver in NYC
+                14-Passenger Sprinter Van Rental With Driver in NYC
               </h2>
               <div className="mt-5 space-y-4 text-base leading-7 text-brand-muted">
                 <p>
