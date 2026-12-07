@@ -7,6 +7,7 @@ import FinalCTA from "@/components/FinalCTA";
 import ServiceAreas from "@/components/ServiceAreas";
 import { pageMetadata } from "@/lib/page-metadata";
 import { localBusinessSchema } from "@/lib/schema";
+import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 
 export const revalidate = 86400;
 
@@ -371,6 +372,8 @@ export default function FleetPage() {
           </div>
         </section>
 
+        {/* Google Reviews Widget */}
+        <GoogleReviewsWidget />
         {/* Final CTA */}
         <FinalCTA />
       </main>

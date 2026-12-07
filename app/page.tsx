@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { isPublicSiteRequest, siteUrl } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
-
+import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
 export const revalidate = 86400;
 import BlogPreview from "@/components/BlogPreview";
 import FAQ from "@/components/FAQ";
@@ -170,6 +170,7 @@ export default function HomePage() {
         <Reviews />
         <FAQ />
         <BlogPreview />
+        <GoogleReviewsWidget /> 
         <FinalCTA />
       </main>
       <Footer />
