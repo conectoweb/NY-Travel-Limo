@@ -721,7 +721,7 @@ export const servicePages: DetailPage[] = [
     title: "Private Group Transportation with Sprinter Vans in NYC",
     seoTitle: "Group Transportation NYC with Chauffeur | Sprinter Vans",
     description:
-      "Private NYC group transportation for corporate events, tours & JFK, LGA, EWR transfers. 10-14 passenger Mercedes Sprinter Vans, SUVs & Limos. Book online now.",
+      "Private group transportation in NYC for JFK, LGA and EWR transfers, corporate events and tours. Chauffeur-driven Sprinter vans, SUVs and limousines.",
     eyebrow: "Group transportation",
     intro:
       "Arrange private group transportation in NYC for airport trips, events, business schedules, tours or private outings. Share your itinerary and party details to discuss a Sprinter van, SUV or limousine for group travel in New York.",
