@@ -80,7 +80,19 @@ function validDate(value: string): boolean {
     date.getUTCMonth() === Number(month) - 1 &&
     date.getUTCDate() === Number(day);
 }
+function getNewYorkToday(): string {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
 
+  const value = (type: string) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+
+  return `${value("year")}-${value("month")}-${value("day")}`;
+}
 export async function POST(request: Request) {
   if (process.env.APP_MODE !== "production") {
     return Response.json(
@@ -155,7 +167,12 @@ export async function POST(request: Request) {
       { status: 400 },
     );
   }
-
+  if (pickupDate && validDate(pickupDate) && pickupDate < getNewYorkToday()) {
+    return Response.json(
+      { message: "Please select today or a future pickup date." },
+      { status: 400 },
+    );
+  }
   if (
     containsSpam(instructions) ||
     containsSpam(pickupPlace) ||
