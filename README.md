@@ -45,6 +45,10 @@ The Contact Us quote form posts to `/api/quote`, validates the request, verifies
 
 If either reCAPTCHA key is missing, the server logs the configuration problem, rejects quote requests, and the form shows a brief friendly notice with the phone number. The API also checks a hidden honeypot field and limits each client address to 5 submission attempts per 15-minute window per running application process. For deployments with multiple application processes, configure an edge/WAF rate limit as well.
 
+### Google reviews
+
+To display reviews on the homepage, enable the Places API (New) and configure `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID` in the server environment. Keep the key secret and restrict it to the Places API. When either value is missing or Google is unavailable, the reviews section is hidden. Reviews are requested after the page loads and are not cached by the application. The endpoint limits each client address to 30 requests per 15 minutes per application process; configure an edge/WAF rate limit for multi-process deployments.
+
 ## Environment variables
 
 No variables are required for preview. Production requires both mode variables set to `production` and the service variables listed below. Keep all secret values in server-side Hostinger settings; only `NEXT_PUBLIC_*` variables are exposed to the browser. `NEXT_PUBLIC_APP_MODE` is embedded at build time, so rebuild after changing it.
@@ -63,6 +67,8 @@ No variables are required for preview. Production requires both mode variables s
 | `RESEND_FROM` | **Production required.** Sender identity verified with Resend |
 | `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | **Production required.** Google reCAPTCHA v2 Checkbox site key |
 | `RECAPTCHA_SECRET_KEY` | **Production required.** Google reCAPTCHA v2 secret key; server only, never expose to browser code |
+| `GOOGLE_PLACES_API_KEY` | Optional server-only Places API (New) key for homepage reviews |
+| `GOOGLE_PLACE_ID` | Optional server-only Google Place ID for homepage reviews |
 
 ## SEO and test domain
 

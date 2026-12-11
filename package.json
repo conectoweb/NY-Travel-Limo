@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test lib/spam-filter.test.mjs"
+    "test": "node --test lib/spam-filter.test.mjs app/api/google-reviews/route.test.mjs"
   },
   "dependencies": {
     "mysql2": "^3.26.5",

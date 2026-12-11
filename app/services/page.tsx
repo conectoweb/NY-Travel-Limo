@@ -11,7 +11,7 @@ import { servicePages } from "@/lib/site-content";
 import { serviceLandingContent } from "@/lib/service-landing-content";
 import { isPublicSiteRequest, siteUrl } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
-import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
+import GoogleReviews from "@/components/GoogleReviews";
 
 export const revalidate = 86400;
 
@@ -341,7 +341,7 @@ export default function ServicesPage() {
         <Steps />
         <ServiceAreas />
         <BlogPreview />
-        <GoogleReviewsWidget />
+        <GoogleReviews />
         <FinalCTA />
       </main>
       <Footer />
