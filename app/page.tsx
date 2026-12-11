@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { isPublicSiteRequest, siteUrl } from "@/lib/seo";
 import { localBusinessSchema } from "@/lib/schema";
-import GoogleReviewsWidget from "@/components/GoogleReviewsWidget";
+import GoogleReviews from "@/components/GoogleReviews";
 export const revalidate = 86400;
 import BlogPreview from "@/components/BlogPreview";
 import FAQ from "@/components/FAQ";
@@ -11,7 +11,6 @@ import FleetOptions from "@/components/FleetOptions";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import Reviews from "@/components/Reviews";
 import ServiceAreas from "@/components/ServiceAreas";
 import ServicesGrid from "@/components/ServicesGrid";
 import Steps from "@/components/Steps";
@@ -167,10 +166,10 @@ export default function HomePage() {
         <WeddingEventSpotlight />
         <Steps />
         <ServiceAreas />
-        <Reviews />
+        {/* <Reviews /> */}
         <FAQ />
         <BlogPreview />
-        <GoogleReviewsWidget /> 
+        <GoogleReviews />
         <FinalCTA />
       </main>
       <Footer />

@@ -31,19 +31,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <Script
-        id="trustindex-loader"
-        src="https://cdn.trustindex.io/loader.js"
-        strategy="afterInteractive"
-      />
       <body>
-        <head>
-          <Script
-            id="trustindex-loader"
-            src="https://cdn.trustindex.io/loader.js"
-            strategy="afterInteractive"
-          />
-        </head>
         {/* Google Tag Manager (noscript) — must be immediately after <body> opens */}
         <noscript>
           <iframe

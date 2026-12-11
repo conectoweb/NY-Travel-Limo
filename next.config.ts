@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   outputFileTracingRoot: process.cwd(),
   transpilePackages: ["use-webmcp-tool"],
   images: {
@@ -708,6 +709,10 @@ const nextConfig: NextConfig = {
           {
             key: "X-Content-Type-Options",
             value: "nosniff",
+          },
+          {
+            key: "Content-Security-Policy",
+            value: "img-src 'self' data: blob: http: https: https://*.googleusercontent.com",
           },
           {
             key: "X-Frame-Options",
