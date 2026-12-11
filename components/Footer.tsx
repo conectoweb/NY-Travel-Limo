@@ -166,6 +166,7 @@ export default function Footer() {
             Our Location
           </h2>
           <address className="not-italic text-sm leading-6 text-white/80">
+            <p className="font-bold text-white">Manhattan</p>
             <a
               className="inline-block transition-colors hover:text-brand-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary"
               href="https://maps.app.goo.gl/DdHar5D8wdmmSgbZ8"
@@ -178,13 +179,13 @@ export default function Footer() {
               <span>New York, NY 10019</span>
             </a>
           </address>
-    <div className="mt-6 space-y-9 text-sm leading-relaxed text-white/80">
+          <div className="mt-6 space-y-9 text-sm leading-relaxed text-white/80">
 
-          <address className="not-italic">
-            <p className="font-bold text-white">Franklin Square</p>
-            <p>974 Fenworth Blvd</p>
-            <p>Franklin Square, NY 11010</p>
-          </address>
+            <address className="not-italic">
+              <p className="font-bold text-white">Franklin Square</p>
+              <p>974 Fenworth Blvd</p>
+              <p>Franklin Square, NY 11010</p>
+            </address>
           </div>
           <a
             className="mt-3 inline-block text-sm font-semibold text-white/80 underline decoration-brand-secondary underline-offset-4 hover:text-brand-secondary"
