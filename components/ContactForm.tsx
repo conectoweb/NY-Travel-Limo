@@ -24,6 +24,20 @@ function getDaysInMonth(year: number, month: number): number {
   return [4, 6, 9, 11].includes(month) ? 30 : 31;
 }
 
+function getNewYorkToday() {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).formatToParts(new Date());
+
+  const value = (type: string) =>
+    parts.find((part) => part.type === type)?.value ?? "";
+
+  return `${value("year")}-${value("month")}-${value("day")}`;
+}
+
 function validateForm(form: HTMLFormElement): ValidationErrors {
   const errors: ValidationErrors = {};
   const controls = Array.from(form.elements).filter(
@@ -110,7 +124,15 @@ function validateForm(form: HTMLFormElement): ValidationErrors {
     const year = Number(yearValue);
     const maxDay = getDaysInMonth(year, month);
     if (!Number.isInteger(day) || day < 1 || day > maxDay) {
-      errors.pickupDay = `Enter a day from 1 to ${maxDay} for the selected month.`;
+      if (!Number.isInteger(day) || day < 1 || day > maxDay) {
+        errors.pickupDay = `Enter a day from 1 to ${maxDay} for the selected month.`;
+      } else {
+        const selectedPickupDate = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+        if (selectedPickupDate < getNewYorkToday()) {
+          errors.pickupDay = "Please select today or a future pickup date.";
+        }
+      }
     }
   }
 
@@ -209,10 +231,21 @@ export default function ContactForm() {
   const [validationAttempted, setValidationAttempted] = useState(false);
   const [pickupMonth, setPickupMonth] = useState("");
   const [pickupYear, setPickupYear] = useState("");
+  const [todayYear, todayMonth, todayDay] = getNewYorkToday()
+    .split("-")
+    .map(Number);
+
+  const minPickupDay =
+    Number(pickupYear) === todayYear && Number(pickupMonth) === todayMonth
+      ? todayDay
+      : 1;
   const recaptchaRef = useRef<RecaptchaCheckboxHandle>(null);
   const dialogCloseRef = useRef<HTMLButtonElement>(null);
   const maxPickupDay = pickupMonth
-    ? getDaysInMonth(/^\d{4}$/.test(pickupYear) ? Number(pickupYear) : 2024, Number(pickupMonth))
+    ? getDaysInMonth(
+      /^\d{4}$/.test(pickupYear) ? Number(pickupYear) : todayYear,
+      Number(pickupMonth),
+    )
     : 31;
 
   function handleFormChange(event: ChangeEvent<HTMLFormElement>) {
@@ -386,12 +419,37 @@ export default function ContactForm() {
                   <label className="sr-only" htmlFor="pickupMonth">Pick up month (required)</label>
                   <select id="pickupMonth" name="pickupMonth" required aria-invalid={Boolean(errors.pickupMonth)} aria-describedby={errors.pickupMonth ? "pickupMonth-error" : undefined} className={`${controlClassName.replace("mt-2 ", "")} ${errors.pickupMonth ? "border-red-600 ring-1 ring-red-600" : ""}`} defaultValue="">
                     <option value="">Month</option>
-                    {months.map((month, index) => <option key={month} value={index + 1}>{month}</option>)}
+                    {months.map((month, index) => (
+                      <option
+                        key={month}
+                        value={index + 1}
+                        disabled={
+                          Number(pickupYear) === todayYear &&
+                          index + 1 < todayMonth
+                        }
+                      >
+                        {month}
+                      </option>
+                    ))}
                   </select>
                   <label className="sr-only" htmlFor="pickupDay">Pick up day (required)</label>
-                  <input id="pickupDay" name="pickupDay" required type="number" min="1" max={maxPickupDay} step="1" inputMode="numeric" className={`${controlClassName.replace("mt-2 ", "")} ${errors.pickupDay ? "border-red-600 ring-1 ring-red-600" : ""}`} placeholder="Day" aria-label="Pick up day" aria-invalid={Boolean(errors.pickupDay)} aria-describedby={errors.pickupDay ? "pickupDay-error" : undefined} />
+                  <input id="pickupDay" name="pickupDay" required type="number" min={minPickupDay} max={maxPickupDay} step="1" inputMode="numeric" className={`${controlClassName.replace("mt-2 ", "")} ${errors.pickupDay ? "border-red-600 ring-1 ring-red-600" : ""}`} placeholder="Day" aria-label="Pick up day" aria-invalid={Boolean(errors.pickupDay)} aria-describedby={errors.pickupDay ? "pickupDay-error" : undefined} />
                   <label className="sr-only" htmlFor="pickupYear">Pick up year (required)</label>
-                  <input id="pickupYear" name="pickupYear" required type="text" inputMode="numeric" pattern="[0-9]{4}" maxLength={4} className={`${controlClassName.replace("mt-2 ", "")} ${errors.pickupYear ? "border-red-600 ring-1 ring-red-600" : ""}`} placeholder="Year" aria-label="Pick up year" aria-invalid={Boolean(errors.pickupYear)} aria-describedby={errors.pickupYear ? "pickupYear-error" : undefined} />
+                  <input
+                    id="pickupYear"
+                    name="pickupYear"
+                    required
+                    type="number"
+                    min={todayYear}
+                    max="9999"
+                    inputMode="numeric"
+                    className={`${controlClassName.replace("mt-2 ", "")} ${errors.pickupYear ? "border-red-600 ring-1 ring-red-600" : ""
+                      }`}
+                    placeholder="Year"
+                    aria-label="Pick up year"
+                    aria-invalid={Boolean(errors.pickupYear)}
+                    aria-describedby={errors.pickupYear ? "pickupYear-error" : undefined}
+                  />
                 </div>
                 {errors.pickupMonth && <p className="mt-1 text-sm font-medium text-red-700" id="pickupMonth-error">{errors.pickupMonth}</p>}
                 {errors.pickupDay && <p className="mt-1 text-sm font-medium text-red-700" id="pickupDay-error">{errors.pickupDay}</p>}
@@ -511,10 +569,10 @@ export default function ContactForm() {
             role={dialog.type === "error" ? "alertdialog" : "dialog"}
           >
             <div className={`flex h-12 w-12 items-center justify-center rounded-full text-xl font-bold ${dialog.type === "success"
-                ? "bg-brand-soft text-brand-primary"
-                : dialog.type === "error"
-                  ? "bg-red-50 text-red-700"
-                  : "bg-amber-50 text-amber-800"
+              ? "bg-brand-soft text-brand-primary"
+              : dialog.type === "error"
+                ? "bg-red-50 text-red-700"
+                : "bg-amber-50 text-amber-800"
               }`} aria-hidden="true">
               {dialog.type === "success" ? "✓" : dialog.type === "error" ? "!" : "i"}
             </div>
