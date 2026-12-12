@@ -341,7 +341,7 @@ export default function ServicesPage() {
         <Steps />
         <ServiceAreas />
         <BlogPreview />
-        <GoogleReviews />
+        {/* <GoogleReviews /> */}
         <FinalCTA />
       </main>
       <Footer />

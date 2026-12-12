@@ -15,7 +15,7 @@ import ServiceAreas from "@/components/ServiceAreas";
 import ServicesGrid from "@/components/ServicesGrid";
 import Steps from "@/components/Steps";
 import WeddingEventSpotlight from "@/components/WeddingEventSpotlight";
-
+export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   const title = "NYC Private Chauffeur & Sprinter Van Rental | 24/7 Service";
   const description =
