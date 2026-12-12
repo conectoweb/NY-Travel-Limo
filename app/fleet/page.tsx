@@ -373,7 +373,7 @@ export default function FleetPage() {
         </section>
 
         {/* Google Reviews Widget */}
-        <GoogleReviews />
+        {/* <GoogleReviews /> */}
         {/* Final CTA */}
         <FinalCTA />
       </main>
