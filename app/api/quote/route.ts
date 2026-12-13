@@ -147,7 +147,11 @@ export async function POST(request: Request) {
   const needsMultipleVehicles = optionalText(data.needsMultipleVehicles, 100);
   const stops = optionalInteger(data.stops, 0, 999);
   const pickupPlace = requiredText(data.pickupPlace, 200);
+  const rawPickupPlaceId = optionalText(data.pickupPlaceId, 200);
+  const rawPickupSelectionMethod = optionalText(data.pickupSelectionMethod, 20);
   const dropoffPlace = requiredText(data.dropoffPlace, 200);
+  const rawDropoffPlaceId = optionalText(data.dropoffPlaceId, 200);
+  const rawDropoffSelectionMethod = optionalText(data.dropoffSelectionMethod, 20);
   const serviceHours = optionalInteger(data.serviceHours, 1, 999);
   const instructions = requiredText(data.instructions, 3000);
   const recaptchaToken = requiredText(data.recaptchaToken, 4096);
@@ -287,6 +291,24 @@ export async function POST(request: Request) {
     needsMultipleVehicles,
   });
 
+  // Treat client-supplied place metadata as untrusted; never claim independent verification.
+  const sanitizePlaceId = (val: string | null | undefined) =>
+    val && /^[A-Za-z0-9_-]{10,200}$/.test(val) ? val : null;
+
+  const pickupPlaceId = sanitizePlaceId(rawPickupPlaceId);
+  const pickupIsGoogle =
+    rawPickupSelectionMethod === "google" && pickupPlaceId !== null;
+  const pickupMethodLabel = pickupIsGoogle
+    ? "Selected from Google suggestions — not independently verified"
+    : "Manually entered — confirm address";
+
+  const dropoffPlaceId = sanitizePlaceId(rawDropoffPlaceId);
+  const dropoffIsGoogle =
+    rawDropoffSelectionMethod === "google" && dropoffPlaceId !== null;
+  const dropoffMethodLabel = dropoffIsGoogle
+    ? "Selected from Google suggestions — not independently verified"
+    : "Manually entered — confirm address";
+
   const display = (value: string | number | null) => value ?? "Not provided";
   const emailText = [
     "NEW QUOTE REQUEST",
@@ -304,7 +326,9 @@ export async function POST(request: Request) {
     `Multiple vehicles needed: ${display(needsMultipleVehicles)}`,
     `Additional stops: ${display(stops)}`,
     `Pickup place: ${display(pickupPlace)}`,
+    `Pickup source: ${pickupMethodLabel}${pickupIsGoogle && pickupPlaceId ? ` (Place ID: ${pickupPlaceId})` : ""}`,
     `Destination: ${display(dropoffPlace)}`,
+    `Destination source: ${dropoffMethodLabel}${dropoffIsGoogle && dropoffPlaceId ? ` (Place ID: ${dropoffPlaceId})` : ""}`,
     `Service hours: ${display(serviceHours)}`,
     "",
     "Question / Special Instructions:",
