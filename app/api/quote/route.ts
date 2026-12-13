@@ -1,5 +1,10 @@
 import { Resend } from "resend";
-import { eventTypes, vehicleOptions } from "@/lib/contact-form-options";
+import {
+  eventTypes,
+  multipleVehiclesOptions,
+  shouldRequireFleetReview,
+  vehicleOptions,
+} from "@/lib/contact-form-options";
 import { getDatabasePool } from "@/lib/db";
 import { verifyRecaptcha } from "@/lib/recaptcha";
 import { containsSpam, SPAM_ERROR_MESSAGE } from "@/lib/spam-filter";
@@ -11,6 +16,7 @@ const requestWindowMs = 15 * 60 * 1000;
 const requestCounts = new Map<string, { count: number; resetAt: number }>();
 const allowedEventTypes = new Set<string>(eventTypes);
 const allowedVehicles = new Set<string>(vehicleOptions);
+const allowedMultipleVehicles = new Set<string>(multipleVehiclesOptions);
 
 function getClientAddress(request: Request): string {
   const realIp = request.headers.get("x-real-ip")?.trim();
@@ -138,6 +144,7 @@ export async function POST(request: Request) {
   const eventType = requiredText(data.eventType, 100);
   const vehicle = requiredText(data.vehicle, 100);
   const passengers = optionalInteger(data.passengers, 1, 999);
+  const needsMultipleVehicles = optionalText(data.needsMultipleVehicles, 100);
   const stops = optionalInteger(data.stops, 0, 999);
   const pickupPlace = requiredText(data.pickupPlace, 200);
   const dropoffPlace = requiredText(data.dropoffPlace, 200);
@@ -154,6 +161,8 @@ export async function POST(request: Request) {
     !eventType || !allowedEventTypes.has(eventType) ||
     !vehicle || !allowedVehicles.has(vehicle) ||
     passengers === undefined || passengers === null ||
+    needsMultipleVehicles === undefined ||
+    (needsMultipleVehicles !== null && !allowedMultipleVehicles.has(needsMultipleVehicles)) ||
     stops === undefined || stops === null ||
     !pickupPlace || pickupPlace.length < 3 ||
     !dropoffPlace || dropoffPlace.length < 3 ||
@@ -272,10 +281,17 @@ export async function POST(request: Request) {
     );
   }
 
+  const requiresFleetReview = shouldRequireFleetReview({
+    vehicle,
+    passengers,
+    needsMultipleVehicles,
+  });
+
   const display = (value: string | number | null) => value ?? "Not provided";
   const emailText = [
     "NEW QUOTE REQUEST",
     "=================",
+    `FLEET REVIEW REQUIRED: ${requiresFleetReview ? "Yes" : "No"}`,
     "",
     `Name: ${name}`,
     `Phone: ${phone}`,
@@ -285,6 +301,7 @@ export async function POST(request: Request) {
     `Event type: ${display(eventType)}`,
     `Vehicle: ${display(vehicle)}`,
     `Passengers: ${display(passengers)}`,
+    `Multiple vehicles needed: ${display(needsMultipleVehicles)}`,
     `Additional stops: ${display(stops)}`,
     `Pickup place: ${display(pickupPlace)}`,
     `Destination: ${display(dropoffPlace)}`,
