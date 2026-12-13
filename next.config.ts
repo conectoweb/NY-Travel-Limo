@@ -712,7 +712,7 @@ const nextConfig: NextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: "img-src 'self' data: blob: http: https: https://*.googleusercontent.com",
+            value: "img-src 'self' data: blob: http: https: https://*.googleusercontent.com https://maps.gstatic.com https://maps.googleapis.com",
           },
           {
             key: "X-Frame-Options",

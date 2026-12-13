@@ -10,6 +10,9 @@ import {
 import RecaptchaCheckbox, { type RecaptchaCheckboxHandle } from "@/components/RecaptchaCheckbox";
 import { containsSpam, SPAM_ERROR_MESSAGE } from "@/lib/spam-filter";
 import GoogleReviewsQuoteBadge from "@/components/GoogleReviewsQuoteBadge";
+import PlaceAutocompleteInput, {
+  type PlaceSelectionMethod,
+} from "@/components/PlaceAutocompleteInput";
 const isPreviewMode = process.env.NEXT_PUBLIC_APP_MODE !== "production";
 
 const months = [
@@ -239,6 +242,14 @@ export default function ContactForm() {
   const [selectedVehicle, setSelectedVehicle] = useState("");
   const [passengerCount, setPassengerCount] = useState("");
   const [needsMultipleVehicles, setNeedsMultipleVehicles] = useState("");
+  const [pickupPlace, setPickupPlace] = useState("");
+  const [pickupPlaceId, setPickupPlaceId] = useState("");
+  const [pickupSelectionMethod, setPickupSelectionMethod] =
+    useState<PlaceSelectionMethod>("manual");
+  const [dropoffPlace, setDropoffPlace] = useState("");
+  const [dropoffPlaceId, setDropoffPlaceId] = useState("");
+  const [dropoffSelectionMethod, setDropoffSelectionMethod] =
+    useState<PlaceSelectionMethod>("manual");
   const [todayYear, todayMonth, todayDay] = getNewYorkToday()
     .split("-")
     .map(Number);
@@ -352,8 +363,12 @@ export default function ContactForm() {
           passengers: values.get("passengers"),
           needsMultipleVehicles: values.get("needsMultipleVehicles"),
           stops: values.get("stops"),
-          pickupPlace: values.get("pickupPlace"),
-          dropoffPlace: values.get("dropoffPlace"),
+          pickupPlace: pickupPlace.trim(),
+          pickupPlaceId: pickupPlaceId || null,
+          pickupSelectionMethod,
+          dropoffPlace: dropoffPlace.trim(),
+          dropoffPlaceId: dropoffPlaceId || null,
+          dropoffSelectionMethod,
           serviceHours: values.get("serviceHours"),
           instructions: values.get("instructions"),
           consent: values.get("consent") === "on",
@@ -373,6 +388,12 @@ export default function ContactForm() {
       setSelectedVehicle("");
       setPassengerCount("");
       setNeedsMultipleVehicles("");
+      setPickupPlace("");
+      setPickupPlaceId("");
+      setPickupSelectionMethod("manual");
+      setDropoffPlace("");
+      setDropoffPlaceId("");
+      setDropoffSelectionMethod("manual");
       setErrors({});
       setValidationAttempted(false);
       recaptchaRef.current?.reset();
@@ -561,10 +582,43 @@ export default function ContactForm() {
                 <input id="serviceHours" name="serviceHours" required type="number" min="1" max="999" step="1" inputMode="numeric" aria-invalid={Boolean(errors.serviceHours)} aria-describedby={errors.serviceHours ? "serviceHours-error" : undefined} className={`${controlClassName} ${errors.serviceHours ? "border-red-600 ring-1 ring-red-600" : ""}`} />
               </Field>
               <Field label="Pick up Place" name="pickupPlace" required className="sm:col-span-2 lg:col-span-3" error={errors.pickupPlace}>
-                <input id="pickupPlace" name="pickupPlace" required minLength={3} maxLength={200} autoComplete="street-address" placeholder="e.g. JFK Terminal 4, or hotel address" aria-invalid={Boolean(errors.pickupPlace)} aria-describedby={errors.pickupPlace ? "pickupPlace-error" : undefined} className={`${controlClassName} ${errors.pickupPlace ? "border-red-600 ring-1 ring-red-600" : ""}`} />
+                <PlaceAutocompleteInput
+                  id="pickupPlace"
+                  name="pickupPlace"
+                  value={pickupPlace}
+                  onValueChange={({ address, placeId, selectionMethod }) => {
+                    setPickupPlace(address);
+                    setPickupPlaceId(placeId);
+                    setPickupSelectionMethod(selectionMethod);
+                  }}
+                  required
+                  minLength={3}
+                  maxLength={200}
+                  autoComplete="street-address"
+                  placeholder="e.g. JFK Terminal 4, or hotel address"
+                  invalid={Boolean(errors.pickupPlace)}
+                  describedBy={errors.pickupPlace ? "pickupPlace-error" : undefined}
+                  className={`${controlClassName} ${errors.pickupPlace ? "border-red-600 ring-1 ring-red-600" : ""}`}
+                />
               </Field>
               <Field label="Drop off Place" name="dropoffPlace" required className="sm:col-span-2 lg:col-span-3" error={errors.dropoffPlace}>
-                <input id="dropoffPlace" name="dropoffPlace" required minLength={3} maxLength={200} placeholder="e.g. Midtown Manhattan hotel or destination address" aria-invalid={Boolean(errors.dropoffPlace)} aria-describedby={errors.dropoffPlace ? "dropoffPlace-error" : undefined} className={`${controlClassName} ${errors.dropoffPlace ? "border-red-600 ring-1 ring-red-600" : ""}`} />
+                <PlaceAutocompleteInput
+                  id="dropoffPlace"
+                  name="dropoffPlace"
+                  value={dropoffPlace}
+                  onValueChange={({ address, placeId, selectionMethod }) => {
+                    setDropoffPlace(address);
+                    setDropoffPlaceId(placeId);
+                    setDropoffSelectionMethod(selectionMethod);
+                  }}
+                  required
+                  minLength={3}
+                  maxLength={200}
+                  placeholder="e.g. Midtown Manhattan hotel or destination address"
+                  invalid={Boolean(errors.dropoffPlace)}
+                  describedBy={errors.dropoffPlace ? "dropoffPlace-error" : undefined}
+                  className={`${controlClassName} ${errors.dropoffPlace ? "border-red-600 ring-1 ring-red-600" : ""}`}
+                />
               </Field>
               <Field label="Question / Special Instructions" name="instructions" required className="sm:col-span-2 lg:col-span-3" error={errors.instructions}>
                 <textarea id="instructions" name="instructions" required minLength={5} rows={5} maxLength={3000} placeholder="Please include luggage needs, multiple pickup locations, stops, event schedule, or preferred vehicle combination." aria-invalid={Boolean(errors.instructions)} aria-describedby={errors.instructions ? "instructions-error" : undefined} className={`${controlClassName} min-h-32 py-3 ${errors.instructions ? "border-red-600 ring-1 ring-red-600" : ""}`} />
