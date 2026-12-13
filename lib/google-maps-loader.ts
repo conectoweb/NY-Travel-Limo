@@ -30,6 +30,7 @@ export type GooglePlacesNamespace = {
 
 declare global {
   interface Window {
+    initNYTLGooglePlaces?: () => void;
     google?: {
       maps?: {
         importLibrary?: (name: string) => Promise<unknown>;
@@ -47,10 +48,9 @@ export function loadGooglePlacesLibrary(): Promise<GooglePlacesNamespace | null>
   }
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
+
   if (!apiKey) {
-    console.error(
-      "Google Places: falta NEXT_PUBLIC_GOOGLE_MAPS_API_KEY."
-    );
+    console.error("Google Places: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY is missing.");
     return Promise.resolve(null);
   }
 
@@ -62,54 +62,100 @@ export function loadGooglePlacesLibrary(): Promise<GooglePlacesNamespace | null>
     return loadPromise;
   }
 
-  loadPromise = new Promise<GooglePlacesNamespace | null>((resolve) => {
-    const finish = async () => {
+  const attempt = new Promise<GooglePlacesNamespace | null>((resolve) => {
+    let finished = false;
+    let script: HTMLScriptElement | null = null;
+
+    const timeout = window.setTimeout(() => {
+      console.error("Google Places: loading timed out.");
+      complete(null);
+    }, 15000);
+
+    function complete(lib: GooglePlacesNamespace | null) {
+      if (finished) return;
+      finished = true;
+
+      window.clearTimeout(timeout);
+      delete window.initNYTLGooglePlaces;
+
+      if (!lib && script) {
+        script.remove();
+      }
+
+      resolve(lib);
+    }
+
+    async function getPlacesLibrary() {
       try {
         if (window.google?.maps?.places?.AutocompleteSuggestion) {
-          resolve(window.google.maps.places);
+          complete(window.google.maps.places);
           return;
         }
-        if (window.google?.maps?.importLibrary) {
-          const lib = (await window.google.maps.importLibrary("places")) as GooglePlacesNamespace;
-          resolve(lib?.AutocompleteSuggestion ? lib : null);
+
+        if (!window.google?.maps?.importLibrary) {
+          console.error("Google Places: importLibrary is unavailable.");
+          complete(null);
           return;
         }
-        resolve(null);
+
+        const lib = (await window.google.maps.importLibrary(
+          "places",
+        )) as GooglePlacesNamespace;
+
+        if (!lib?.AutocompleteSuggestion) {
+          console.error("Google Places: AutocompleteSuggestion is unavailable.");
+          complete(null);
+          return;
+        }
+
+        complete(lib);
       } catch (error) {
         console.error(
           "Google Places: could not load the library.",
-          error instanceof Error ? error.message : "Unknown error"
+          error instanceof Error ? error.message : "Unknown error",
         );
-        resolve(null);
+        complete(null);
       }
-    };
+    }
 
-    const existingScript = document.querySelector<HTMLScriptElement>(
-      'script[data-google-places-loader="true"]',
-    );
-
-    if (existingScript) {
-      existingScript.addEventListener("load", () => void finish(), { once: true });
-      existingScript.addEventListener("error", () => resolve(null), { once: true });
+    // If Maps was loaded elsewhere and is already ready, reuse it.
+    if (window.google?.maps?.importLibrary) {
+      void getPlacesLibrary();
       return;
     }
 
-    const script = document.createElement("script");
-    script.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&loading=async`;
+    // Google calls this function when Maps has finished loading.
+    window.initNYTLGooglePlaces = () => {
+      void getPlacesLibrary();
+    };
+
+    script = document.createElement("script");
+    script.src =
+      `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}` +
+      "&loading=async&callback=initNYTLGooglePlaces";
     script.async = true;
-    script.defer = true;
     script.dataset.googlePlacesLoader = "true";
-    script.addEventListener("load", () => void finish(), { once: true });
+
     script.addEventListener(
       "error",
       () => {
-        console.error("Google Places: no se pudo cargar el script de Maps.");
-        resolve(null);
+        console.error("Google Places: could not load the Maps script.");
+        complete(null);
       },
-      { once: true }
+      { once: true },
     );
+
     document.head.appendChild(script);
   });
 
-  return loadPromise;
+  loadPromise = attempt;
+
+  // Permit a later attempt if loading failed.
+  void attempt.then((lib) => {
+    if (!lib && loadPromise === attempt) {
+      loadPromise = null;
+    }
+  });
+
+  return attempt;
 }
