@@ -70,7 +70,13 @@ export default function PlaceAutocompleteInput({
   useEffect(() => {
     let mounted = true;
     loadGooglePlacesLibrary().then((lib) => {
-      if (!mounted || !lib) return;
+      if (!mounted) return;
+      if (!lib) {
+        console.error("Google Places: library is not available.");
+        return;
+      }
+
+      console.info("Google Places: library loaded.");
       placesLibRef.current = lib;
       sessionTokenRef.current = new lib.AutocompleteSessionToken();
     });
@@ -139,7 +145,12 @@ export default function PlaceAutocompleteInput({
       setSuggestions(items);
       setOpen(items.length > 0);
       setActiveIndex(-1);
-    } catch {
+    } catch (error) {
+      console.error(
+        "Google Places: autocomplete request failed.",
+        error instanceof Error ? error.message : "Unknown error"
+      );
+
       if (currentSeq !== requestSeqRef.current) return;
       setSuggestions([]);
       setOpen(false);
@@ -189,7 +200,7 @@ export default function PlaceAutocompleteInput({
         if (place?.formattedAddress) {
           resolvedAddress =
             place.displayName &&
-            !place.formattedAddress.toLowerCase().includes(place.displayName.toLowerCase())
+              !place.formattedAddress.toLowerCase().includes(place.displayName.toLowerCase())
               ? `${place.displayName}, ${place.formattedAddress}`
               : place.formattedAddress;
         }
@@ -279,11 +290,10 @@ export default function PlaceAutocompleteInput({
                     void selectSuggestion(item);
                   }}
                   onMouseEnter={() => setActiveIndex(index)}
-                  className={`cursor-pointer px-3 py-2.5 text-sm transition-colors ${
-                    isActive
-                      ? "bg-brand-soft text-brand-dark"
-                      : "bg-white text-brand-text hover:bg-brand-soft/60"
-                  }`}
+                  className={`cursor-pointer px-3 py-2.5 text-sm transition-colors ${isActive
+                    ? "bg-brand-soft text-brand-dark"
+                    : "bg-white text-brand-text hover:bg-brand-soft/60"
+                    }`}
                 >
                   <span className="block font-semibold text-brand-dark">{item.mainText}</span>
                   {item.secondaryText && (
