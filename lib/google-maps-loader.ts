@@ -48,6 +48,9 @@ export function loadGooglePlacesLibrary(): Promise<GooglePlacesNamespace | null>
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
   if (!apiKey) {
+    console.error(
+      "Google Places: falta NEXT_PUBLIC_GOOGLE_MAPS_API_KEY."
+    );
     return Promise.resolve(null);
   }
 
@@ -72,7 +75,11 @@ export function loadGooglePlacesLibrary(): Promise<GooglePlacesNamespace | null>
           return;
         }
         resolve(null);
-      } catch {
+      } catch (error) {
+        console.error(
+          "Google Places: could not load the library.",
+          error instanceof Error ? error.message : "Unknown error"
+        );
         resolve(null);
       }
     };
@@ -93,7 +100,14 @@ export function loadGooglePlacesLibrary(): Promise<GooglePlacesNamespace | null>
     script.defer = true;
     script.dataset.googlePlacesLoader = "true";
     script.addEventListener("load", () => void finish(), { once: true });
-    script.addEventListener("error", () => resolve(null), { once: true });
+    script.addEventListener(
+      "error",
+      () => {
+        console.error("Google Places: no se pudo cargar el script de Maps.");
+        resolve(null);
+      },
+      { once: true }
+    );
     document.head.appendChild(script);
   });
 
