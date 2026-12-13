@@ -246,7 +246,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/thanksgiving-parade-transportation-guide-2025",
-        destination: "/group-transportation-in-new-york-near-me",
+        destination: "/blog/thanksgiving-parade-transportation-nyc",
+        statusCode: 301,
+      },
+      {
+        source: "/thanksgiving-parade-transportation-nyc",
+        destination: "/blog/thanksgiving-parade-transportation-nyc",
+        statusCode: 301,
+      },
+      {
+        source: "/nylimo/thanksgiving-parade-transportation-nyc",
+        destination: "/blog/thanksgiving-parade-transportation-nyc",
         statusCode: 301,
       },
       {
@@ -457,8 +467,8 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
-        source: "/blog/how-to-plan-corporate-roadshow-new-york-city",
-        destination: "/corporate-transportation-service-with-driver-in-new-york",
+        source: "/how-to-plan-corporate-roadshow-new-york-city",
+        destination: "/blog/how-to-plan-corporate-roadshow-new-york-city",
         statusCode: 301,
       },
       {
@@ -468,7 +478,22 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/september-2026-united-nations-new-york-key-global-events-luxury-transportation",
-        destination: "/corporate-transportation-service-with-driver-in-new-york",
+        destination: "/blog/september-united-nations-new-york-key-global-events-luxury-transportation",
+        statusCode: 301,
+      },
+      {
+        source: "/september-2026-united-nations-new-york-key-global-events-luxury-transportation",
+        destination: "/blog/september-united-nations-new-york-key-global-events-luxury-transportation",
+        statusCode: 301,
+      },
+      {
+        source: "/nylimo/september-2026-united-nations-new-york-key-global-events-luxury-transportation",
+        destination: "/blog/september-united-nations-new-york-key-global-events-luxury-transportation",
+        statusCode: 301,
+      },
+      {
+        source: "/september-united-nations-new-york-key-global-events-luxury-transportation",
+        destination: "/blog/september-united-nations-new-york-key-global-events-luxury-transportation",
         statusCode: 301,
       },
       {
@@ -495,12 +520,17 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/post/how-to-arrange-transportation-for-funeral-guests-in-new-york",
-        destination: "/funeral-transportation-services-nyc-dignified-professional",
+        destination: "/blog/how-to-arrange-transportation-for-funeral-guests-in-new-york",
+        statusCode: 301,
+      },
+      {
+        source: "/how-to-arrange-transportation-for-funeral-guests-in-new-york",
+        destination: "/blog/how-to-arrange-transportation-for-funeral-guests-in-new-york",
         statusCode: 301,
       },
       {
         source: "/post/how-to-plan-corporate-roadshow-new-york-city",
-        destination: "/corporate-transportation-service-with-driver-in-new-york",
+        destination: "/blog/how-to-plan-corporate-roadshow-new-york-city",
         statusCode: 301,
       },
       {
@@ -534,6 +564,16 @@ const nextConfig: NextConfig = {
         source: "/post/how-much-does-it-cost-to-rent-a-sprinter-van-in-new-york",
         destination: "/blog/how-much-does-it-cost-to-rent-a-sprinter-van-in-new-york",
         statusCode: 301,
+      },
+      {
+        source: "/post/september-2025-at-the-united-nations-in-new-york-key-global-events-and-luxury-transportation-option",
+        destination: "/blog/september-united-nations-new-york-key-global-events-luxury-transportation",
+        permanent: true,
+      },
+      {
+        source: "/post/the-best-sprinter-van-service-in-new-york-whit-driver",
+        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        permanent: true,
       },
 
       // Legacy WordPress post URL structure (/post/:slug) to current blog guide path.
@@ -652,12 +692,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
-        destination: "/blog/best-rooftops-in-new-york-for-groups",
+        destination: "/blog/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
         statusCode: 301,
       },
       {
         source: "/nylimo/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
-        destination: "/blog/best-rooftops-in-new-york-for-groups",
+        destination: "/blog/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
         statusCode: 301,
       },
       {
@@ -671,13 +711,38 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
-        source: "/blog/nyc-world-cup-transportation-guide",
-        destination: "/group-transportation-in-new-york-near-me",
+        source: "/nyc-world-cup-transportation-guide",
+        destination: "/blog/nyc-world-cup-transportation-guide",
         statusCode: 301,
       },
       {
-        source: "/nyc-world-cup-transportation-guide",
-        destination: "/group-transportation-in-new-york-near-me",
+        source: "/concert-transportation-services-in-nyc-group-amp-vip-event-travel",
+        destination: "/blog/concert-transportation-services-in-nyc-group-amp-vip-event-travel",
+        statusCode: 301,
+      },
+      {
+        source: "/nylimo/concert-transportation-services-in-nyc-group-amp-vip-event-travel",
+        destination: "/blog/concert-transportation-services-in-nyc-group-amp-vip-event-travel",
+        statusCode: 301,
+      },
+      {
+        source: "/sprinter-van-transportation-service-in-new-york-at-the-best-price",
+        destination: "/blog/sprinter-van-transportation-service-in-new-york-at-the-best-price",
+        statusCode: 301,
+      },
+      {
+        source: "/nylimo/sprinter-van-transportation-service-in-new-york-at-the-best-price",
+        destination: "/blog/sprinter-van-transportation-service-in-new-york-at-the-best-price",
+        statusCode: 301,
+      },
+      {
+        source: "/celebrate-your-wedding-with-a-sprinter-van-rental-the-ultimate-transportation-experience",
+        destination: "/blog/celebrate-your-wedding-with-a-sprinter-van-rental-the-ultimate-transportation-experience",
+        statusCode: 301,
+      },
+      {
+        source: "/nylimo/celebrate-your-wedding-with-a-sprinter-van-rental-the-ultimate-transportation-experience",
+        destination: "/blog/celebrate-your-wedding-with-a-sprinter-van-rental-the-ultimate-transportation-experience",
         statusCode: 301,
       },
       {
@@ -694,7 +759,37 @@ const nextConfig: NextConfig = {
         source: "/blog/best-october-events-in-nyc-amp-how-to-get-there-in-a-mercedes-benz-sprinter-van",
         destination: "/blog",
         statusCode: 301,
-      }
+      },
+      {
+        source: "/nylimo/airport-transportation-services-in-new-york-what-are-your-options",
+        destination: "/airport-transportation-services-in-nyc-with-professional-chauffeurs",
+        permanent: true,
+      },
+      ...(
+        [
+          ["sprinter-van-rental-with-driver-new-york-nyc", [24, 30, 32, 39, 54, 71, 93, 114, 127, 138, 167, 276]],
+          ["new-york-city-tour-with-professional-chauffeurs", [552]],
+          ["airport-transportation-services-in-nyc-with-professional-chauffeurs", [29, 43]],
+          ["luxury-wedding-transportation-in-nyc-with-chauffeur-driven-sprinter-vans", [35, 211]],
+          ["transportation-by-hours-in-new-york", [8, 24, 75, 276]],
+          ["contact-us", [0, 97, 123, 144, 152, 181, 198, 261, 267, 437]],
+          ["cruise-terminal-transportation-services-in-new-york-with-driver", [312]],
+          ["blog/the-10-best-wine-tasting-tours-in-new-york", [22]],
+          ["luxury-suv-rental-nyc", [0, 73, 121, 286, 454]],
+          ["group-transportation-in-new-york-near-me", [12, 77, 301, 524]],
+          ["lincoln-stretch-limo-rental-nyc", [0, 288, 404, 445, 499]],
+          ["point-to-point-transportation-service-in-new-york", [0, 40]],
+          ["wine-tours-transportation-service-from-new-york", [34, 136, 503]],
+          ["fleet", [10, 42]],
+          ["rates", [235, 568]],
+        ] as const
+      ).flatMap(([baseSlug, suffixes]) =>
+        suffixes.map((suffix) => ({
+          source: `/${baseSlug}-${suffix}`,
+          destination: `/${baseSlug}`,
+          permanent: true,
+        })),
+      ),
     ];
   },
   async headers() {
