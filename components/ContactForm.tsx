@@ -1,7 +1,12 @@
 "use client";
 
 import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
-import { eventTypes, vehicleOptions } from "@/lib/contact-form-options";
+import {
+  eventTypes,
+  getVehicleCapacity,
+  multipleVehiclesOptions,
+  vehicleOptions,
+} from "@/lib/contact-form-options";
 import RecaptchaCheckbox, { type RecaptchaCheckboxHandle } from "@/components/RecaptchaCheckbox";
 import { containsSpam, SPAM_ERROR_MESSAGE } from "@/lib/spam-filter";
 import GoogleReviewsQuoteBadge from "@/components/GoogleReviewsQuoteBadge";
@@ -123,15 +128,15 @@ function validateForm(form: HTMLFormElement): ValidationErrors {
     const day = Number(dayValue);
     const year = Number(yearValue);
     const maxDay = getDaysInMonth(year, month);
-    if (!Number.isInteger(day) || day < 1 || day > maxDay) {
-      if (!Number.isInteger(day) || day < 1 || day > maxDay) {
-        errors.pickupDay = `Enter a day from 1 to ${maxDay} for the selected month.`;
-      } else {
-        const selectedPickupDate = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 
-        if (selectedPickupDate < getNewYorkToday()) {
-          errors.pickupDay = "Please select today or a future pickup date.";
-        }
+    if (!Number.isInteger(day) || day < 1 || day > maxDay) {
+      errors.pickupDay = `Enter a day from 1 to ${maxDay} for the selected month.`;
+    } else {
+      const selectedPickupDate =
+        `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+
+      if (selectedPickupDate < getNewYorkToday()) {
+        errors.pickupDay = "Please select today or a future pickup date.";
       }
     }
   }
@@ -231,6 +236,9 @@ export default function ContactForm() {
   const [validationAttempted, setValidationAttempted] = useState(false);
   const [pickupMonth, setPickupMonth] = useState("");
   const [pickupYear, setPickupYear] = useState("");
+  const [selectedVehicle, setSelectedVehicle] = useState("");
+  const [passengerCount, setPassengerCount] = useState("");
+  const [needsMultipleVehicles, setNeedsMultipleVehicles] = useState("");
   const [todayYear, todayMonth, todayDay] = getNewYorkToday()
     .split("-")
     .map(Number);
@@ -255,8 +263,39 @@ export default function ContactForm() {
     if (event.target instanceof HTMLInputElement && event.target.name === "pickupYear") {
       setPickupYear(event.target.value);
     }
+    if (event.target instanceof HTMLSelectElement && event.target.name === "vehicle") {
+      setSelectedVehicle(event.target.value);
+    }
+    if (event.target instanceof HTMLInputElement && event.target.name === "passengers") {
+      setPassengerCount(event.target.value);
+    }
+    if (
+      event.target instanceof HTMLSelectElement &&
+      event.target.name === "needsMultipleVehicles"
+    ) {
+      setNeedsMultipleVehicles(event.target.value);
+    }
     if (validationAttempted) setErrors(validateForm(event.currentTarget));
   }
+
+  const parsedPassengers = /^\d+$/.test(passengerCount.trim())
+    ? Number(passengerCount.trim())
+    : null;
+  const selectedVehicleCapacity = getVehicleCapacity(selectedVehicle);
+  const exceedsSingleVehicle =
+    selectedVehicleCapacity !== null &&
+    parsedPassengers !== null &&
+    parsedPassengers >= 1 &&
+    parsedPassengers > selectedVehicleCapacity;
+  const isWithinCapacity =
+    selectedVehicleCapacity !== null &&
+    parsedPassengers !== null &&
+    parsedPassengers >= 1 &&
+    parsedPassengers <= selectedVehicleCapacity;
+  const showMultiVehicleGuidance =
+    exceedsSingleVehicle ||
+    needsMultipleVehicles === "Yes" ||
+    needsMultipleVehicles === "Not sure — please recommend the best option";
 
   useEffect(() => {
     if (!dialog) return;
@@ -311,6 +350,7 @@ export default function ContactForm() {
           eventType: values.get("eventType"),
           vehicle: values.get("vehicle"),
           passengers: values.get("passengers"),
+          needsMultipleVehicles: values.get("needsMultipleVehicles"),
           stops: values.get("stops"),
           pickupPlace: values.get("pickupPlace"),
           dropoffPlace: values.get("dropoffPlace"),
@@ -330,6 +370,9 @@ export default function ContactForm() {
       form.reset();
       setPickupMonth("");
       setPickupYear("");
+      setSelectedVehicle("");
+      setPassengerCount("");
+      setNeedsMultipleVehicles("");
       setErrors({});
       setValidationAttempted(false);
       recaptchaRef.current?.reset();
@@ -475,6 +518,42 @@ export default function ContactForm() {
               <Field label="Number of Passengers" name="passengers" required error={errors.passengers}>
                 <input id="passengers" name="passengers" required type="number" min="1" max="999" step="1" inputMode="numeric" aria-invalid={Boolean(errors.passengers)} aria-describedby={errors.passengers ? "passengers-error" : undefined} className={`${controlClassName} ${errors.passengers ? "border-red-600 ring-1 ring-red-600" : ""}`} />
               </Field>
+              {(isWithinCapacity || showMultiVehicleGuidance) && (
+                <div
+                  aria-live="polite"
+                  className={`sm:col-span-2 lg:col-span-3 rounded-xl border p-4 text-sm leading-6 ${exceedsSingleVehicle || showMultiVehicleGuidance
+                      ? "border-amber-300 bg-amber-50 text-amber-950"
+                      : "border-emerald-200 bg-emerald-50/70 text-emerald-950"
+                    }`}
+                  role="status"
+                >
+                  <p className="font-bold">Vehicle recommendation</p>
+                  {isWithinCapacity && !showMultiVehicleGuidance ? (
+                    <p className="mt-1">
+                      Your selected vehicle may be a good fit for your group. Please include luggage details in the notes.
+                    </p>
+                  ) : (
+                    <>
+                      <p className="mt-1">
+                        {exceedsSingleVehicle
+                          ? "Your group may require multiple vehicles. Tell us about luggage, pickup locations, and itinerary details so our team can recommend the right fleet."
+                          : "Tell us about luggage, pickup locations, and itinerary details so our team can recommend the right fleet combination for your group."}
+                      </p>
+                      <p className="mt-2 text-xs leading-5 opacity-90">
+                        General fleet options for larger groups include multiple 10- or 14-passenger Mercedes-Benz Sprinter vans, paired 6-passenger Luxury SUVs, stretch limousines, mini buses, or a custom fleet combination tailored by our dispatch team.
+                      </p>
+                    </>
+                  )}
+                </div>
+              )}
+              <Field label="Do you need multiple vehicles?" name="needsMultipleVehicles" className="sm:col-span-2 lg:col-span-3">
+                <select id="needsMultipleVehicles" name="needsMultipleVehicles" defaultValue="" className={controlClassName}>
+                  <option value="">Select an option (optional)</option>
+                  {multipleVehiclesOptions.map((option) => (
+                    <option key={option} value={option}>{option}</option>
+                  ))}
+                </select>
+              </Field>
               <Field label="Additional Stops" name="stops" required error={errors.stops}>
                 <input id="stops" name="stops" required type="number" min="0" max="999" step="1" defaultValue="0" inputMode="numeric" aria-invalid={Boolean(errors.stops)} aria-describedby={errors.stops ? "stops-error" : undefined} className={`${controlClassName} ${errors.stops ? "border-red-600 ring-1 ring-red-600" : ""}`} />
               </Field>
@@ -488,7 +567,7 @@ export default function ContactForm() {
                 <input id="dropoffPlace" name="dropoffPlace" required minLength={3} maxLength={200} placeholder="e.g. Midtown Manhattan hotel or destination address" aria-invalid={Boolean(errors.dropoffPlace)} aria-describedby={errors.dropoffPlace ? "dropoffPlace-error" : undefined} className={`${controlClassName} ${errors.dropoffPlace ? "border-red-600 ring-1 ring-red-600" : ""}`} />
               </Field>
               <Field label="Question / Special Instructions" name="instructions" required className="sm:col-span-2 lg:col-span-3" error={errors.instructions}>
-                <textarea id="instructions" name="instructions" required minLength={5} rows={5} maxLength={3000} placeholder="Provide flight numbers, luggage details, special requirements, or route instructions." aria-invalid={Boolean(errors.instructions)} aria-describedby={errors.instructions ? "instructions-error" : undefined} className={`${controlClassName} min-h-32 py-3 ${errors.instructions ? "border-red-600 ring-1 ring-red-600" : ""}`} />
+                <textarea id="instructions" name="instructions" required minLength={5} rows={5} maxLength={3000} placeholder="Please include luggage needs, multiple pickup locations, stops, event schedule, or preferred vehicle combination." aria-invalid={Boolean(errors.instructions)} aria-describedby={errors.instructions ? "instructions-error" : undefined} className={`${controlClassName} min-h-32 py-3 ${errors.instructions ? "border-red-600 ring-1 ring-red-600" : ""}`} />
               </Field>
             </div>
           </fieldset>
