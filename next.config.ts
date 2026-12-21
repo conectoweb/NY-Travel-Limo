@@ -169,8 +169,13 @@ const nextConfig: NextConfig = {
       {
         // Old Atlantic City limousine page.
         source: "/nylimo/limousine-service-atlantic-city",
-        destination: "/luxury-casino-transportation-service-to-atlantic-city",
+        destination: "/group-transportation-in-new-york-near-me",
         statusCode: 301,
+      },
+      {
+        source: "/luxury-casino-transportation-service-to-atlantic-city",
+        destination: "/group-transportation-in-new-york-near-me",
+        permanent: true,
       },
       {
         // Old funeral page → current funeral landing page.
@@ -765,31 +770,50 @@ const nextConfig: NextConfig = {
         destination: "/airport-transportation-services-in-nyc-with-professional-chauffeurs",
         permanent: true,
       },
+      {
+        source: "/blog/categories/funeral-transportation-guides",
+        destination: "/blog/how-to-arrange-transportation-for-funeral-guests-in-new-york",
+        permanent: true,
+      },
+      {
+        source: "/blog/exploring-art-and-culture-the-best-museums-to-visit-as-a-group-in-new-york",
+        destination: "/blog/best-museums-in-new-york-for-groups",
+        permanent: true,
+      },
+      {
+        source: "/nylimo/the-best-wine-tours-in-long-island",
+        destination: "/wine-tours-transportation-service-from-new-york",
+        permanent: true,
+      },
+      {
+        source: "/reservations-:num(\\d+)",
+        destination: "https://reservation.nytravellimo.com/",
+        permanent: true,
+      },
       ...(
         [
-          ["sprinter-van-rental-with-driver-new-york-nyc", [24, 30, 32, 39, 54, 71, 93, 114, 127, 138, 167, 276]],
-          ["new-york-city-tour-with-professional-chauffeurs", [552]],
-          ["airport-transportation-services-in-nyc-with-professional-chauffeurs", [29, 43]],
-          ["luxury-wedding-transportation-in-nyc-with-chauffeur-driven-sprinter-vans", [35, 211]],
-          ["transportation-by-hours-in-new-york", [8, 24, 75, 276]],
-          ["contact-us", [0, 97, 123, 144, 152, 181, 198, 261, 267, 437]],
-          ["cruise-terminal-transportation-services-in-new-york-with-driver", [312]],
-          ["blog/the-10-best-wine-tasting-tours-in-new-york", [22]],
-          ["luxury-suv-rental-nyc", [0, 73, 121, 286, 454]],
-          ["group-transportation-in-new-york-near-me", [12, 77, 301, 524]],
-          ["lincoln-stretch-limo-rental-nyc", [0, 288, 404, 445, 499]],
-          ["point-to-point-transportation-service-in-new-york", [0, 40]],
-          ["wine-tours-transportation-service-from-new-york", [34, 136, 503]],
-          ["fleet", [10, 42]],
-          ["rates", [235, 568]],
+          "sprinter-van-rental-with-driver-new-york-nyc",
+          "new-york-city-tour-with-professional-chauffeurs",
+          "airport-transportation-services-in-nyc-with-professional-chauffeurs",
+          "luxury-wedding-transportation-in-nyc-with-chauffeur-driven-sprinter-vans",
+          "transportation-by-hours-in-new-york",
+          "corporate-transportation-service-with-driver-in-new-york",
+          "contact-us",
+          "cruise-terminal-transportation-services-in-new-york-with-driver",
+          "blog/the-10-best-wine-tasting-tours-in-new-york",
+          "luxury-suv-rental-nyc",
+          "group-transportation-in-new-york-near-me",
+          "lincoln-stretch-limo-rental-nyc",
+          "point-to-point-transportation-service-in-new-york",
+          "wine-tours-transportation-service-from-new-york",
+          "fleet",
+          "rates",
         ] as const
-      ).flatMap(([baseSlug, suffixes]) =>
-        suffixes.map((suffix) => ({
-          source: `/${baseSlug}-${suffix}`,
-          destination: `/${baseSlug}`,
-          permanent: true,
-        })),
-      ),
+      ).map((baseSlug) => ({
+        source: `/${baseSlug}-:num(\\d+)`,
+        destination: `/${baseSlug}`,
+        permanent: true,
+      })),
     ];
   },
   async headers() {
