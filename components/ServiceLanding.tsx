@@ -35,7 +35,9 @@ function BenefitCards({ items }: { items: ServiceLandingContent["benefits"] }) {
             )}
           </span>
           <h3 className="mt-5 text-xl font-bold text-brand-dark">{item.title}</h3>
-          <p className="mt-3 text-sm leading-6 text-brand-muted">{item.description}</p>
+          <p className="mt-3 text-sm leading-6 text-brand-muted">
+            <FormattedText text={item.description} />
+          </p>
         </li>
       ))}
     </ul>
@@ -77,7 +79,13 @@ function MidPageCTA({ content }: { content: ServiceLandingContent }) {
         <div className="max-w-2xl">
           <p className="eyebrow mb-3 text-brand-secondary">Plan your ride</p>
           <h2 className="text-3xl font-bold leading-tight sm:text-4xl" id="service-mid-cta-title">{content.midCtaHeading}</h2>
-          <p className="mt-3 text-sm leading-6 text-white/80">{content.midCtaDescription}</p>
+          <p className="mt-3 text-sm leading-6 text-white/80">
+            <FormattedText
+              text={content.midCtaDescription}
+              className="font-semibold text-brand-secondary underline decoration-brand-secondary decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-accent rounded-xs"
+              strongClassName="font-semibold text-white"
+            />
+          </p>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <QuoteLink className="min-h-12" label="Request a Quote" />
@@ -197,7 +205,9 @@ export default function ServiceLanding({
       <section aria-labelledby="service-benefits-title" className="section-pad bg-brand-soft">
         <div className="mx-auto max-w-content">
           <p className="eyebrow mb-4">A considered ride</p>
-          <h2 className="section-heading text-3xl sm:text-5xl" id="service-benefits-title">Private Sprinter Van Service for Coordinated Group Travel</h2>
+          <h2 className="section-heading text-3xl sm:text-5xl" id="service-benefits-title">
+            {content.benefitsHeading ?? "Private Sprinter Van Service for Coordinated Group Travel"}
+          </h2>
           <BenefitCards items={content.benefits} />
         </div>
       </section>
@@ -206,14 +216,18 @@ export default function ServiceLanding({
         <div className="mx-auto max-w-content">
           <div className="max-w-2xl">
             <p className="eyebrow mb-4">From itinerary to reservation</p>
-            <h2 className="section-heading text-3xl sm:text-5xl" id="service-steps-title">How to Book a Sprinter Van With Driver in NYC</h2>
+            <h2 className="section-heading text-3xl sm:text-5xl" id="service-steps-title">
+              {content.stepsHeading ?? "How to Book a Sprinter Van With Driver in NYC"}
+            </h2>
           </div>
           <ol className="mt-10 grid gap-0 border-y border-brand-text/15 md:grid-cols-3 md:divide-x md:divide-brand-text/15">
             {content.steps.map((step, index) => (
               <li className="py-6 md:px-7 md:py-8 first:md:pl-0 last:md:pr-0" key={step.title}>
                 <span className="font-display text-4xl font-bold text-brand-primary/60">{String(index + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-xl font-bold text-brand-dark">{step.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-brand-muted">{step.description}</p>
+                <p className="mt-3 text-sm leading-6 text-brand-muted">
+                  <FormattedText text={step.description} />
+                </p>
               </li>
             ))}
           </ol>
