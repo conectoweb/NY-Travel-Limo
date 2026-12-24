@@ -39,7 +39,11 @@ export default function ContentPage({ page }: { page: ContentPageData }) {
               {page.title}
             </h1>
             <p className="mt-6 max-w-3xl text-base leading-7 text-white/80 sm:text-lg sm:leading-8">
-              {page.intro}
+              <FormattedText
+                text={page.intro}
+                className="font-semibold text-brand-secondary underline decoration-brand-secondary decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark rounded-xs"
+                strongClassName="font-semibold text-white"
+              />
             </p>
             {page.experienceYears && (
               <div className="mt-8 inline-flex items-center gap-4 rounded-xl border border-white/20 bg-white/10 px-5 py-4 backdrop-blur-sm">

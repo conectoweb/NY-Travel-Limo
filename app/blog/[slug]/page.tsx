@@ -108,15 +108,22 @@ export default async function BlogArticlePage({
         "@context": "https://schema.org",
         ...articleSchema,
       };
-  const relatedLink = article.slug.includes("wine")
-    ? { label: "Wine tour transportation from NYC to regional vineyards", href: "/wine-tours-transportation-service-from-new-york" }
-    : article.slug.includes("airport")
-      ? { label: "Private airport transportation in New York", href: "/airport-transportation-services-in-nyc-with-professional-chauffeurs" }
-      : article.slug.includes("sprinter")
-        ? { label: "Sprinter van rental with driver in New York NYC", href: "/sprinter-van-rental-with-driver-new-york-nyc" }
-        : article.slug.includes("group")
-          ? { label: "Private group transportation in New York", href: "/group-transportation-in-new-york-near-me" }
-          : { label: "Compare Sprinter vans, SUVs and limousines", href: "/fleet" };
+  const relatedLink =
+    article.slug === "how-much-does-it-cost-to-rent-a-sprinter-van-in-new-york"
+      ? { label: "View published NYC Sprinter van and chauffeur rates", href: "/rates" }
+      : article.slug === "rent-mercedes-benz-sprinter-van-in-new-york-everything-you-need-to-know"
+        ? { label: "Explore our chauffeur-driven Sprinter van service in NYC", href: "/sprinter-van-rental-with-driver-new-york-nyc" }
+        : article.slug === "sprinter-van-transportation-service-in-new-york-at-the-best-price"
+          ? { label: "Compare private Sprinter van options with a licensed chauffeur", href: "/sprinter-van-rental-with-driver-new-york-nyc" }
+          : article.slug.includes("wine")
+            ? { label: "Wine tour transportation from NYC to regional vineyards", href: "/wine-tours-transportation-service-from-new-york" }
+            : article.slug.includes("airport")
+              ? { label: "Private airport transportation in New York", href: "/airport-transportation-services-in-nyc-with-professional-chauffeurs" }
+              : article.slug.includes("sprinter")
+                ? { label: "Chauffeur-driven Sprinter van service in New York", href: "/sprinter-van-rental-with-driver-new-york-nyc" }
+                : article.slug.includes("group")
+                  ? { label: "Private group transportation in New York", href: "/group-transportation-in-new-york-near-me" }
+                  : { label: "Compare Sprinter vans, SUVs and limousines", href: "/fleet" };
 
   return (
     <>
@@ -144,7 +151,13 @@ export default async function BlogArticlePage({
               <h1 className="text-4xl font-extrabold leading-tight tracking-[-0.045em] sm:text-6xl">
                 {article.title}
               </h1>
-              <p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">{article.intro}</p>
+              <p className="mt-6 max-w-3xl text-lg leading-8 text-white/80">
+                <FormattedText
+                  text={article.intro}
+                  className="font-semibold text-brand-secondary underline decoration-brand-secondary decoration-2 underline-offset-4 transition-colors hover:text-white hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-secondary focus-visible:ring-offset-2 focus-visible:ring-offset-brand-dark rounded-xs"
+                  strongClassName="font-semibold text-white"
+                />
+              </p>
               <p className="mt-5 text-sm text-white/60">
                 Updated{" "}
                 <time dateTime={article.updated}>
