@@ -175,7 +175,7 @@ const nextConfig: NextConfig = {
       {
         source: "/luxury-casino-transportation-service-to-atlantic-city",
         destination: "/group-transportation-in-new-york-near-me",
-        permanent: true,
+        statusCode: 301,
       },
       {
         // Old funeral page → current funeral landing page.
@@ -226,12 +226,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/concert-transportation-nyc-nj-pa",
-        destination: "/group-transportation-in-new-york-near-me",
+        destination: "/blog/concert-transportation-services-in-nyc-group-amp-vip-event-travel",
         statusCode: 301,
       },
       {
         source: "/concert-transportation-in-nyc-group-vip-event-travel",
-        destination: "/group-transportation-in-new-york-near-me",
+        destination: "/blog/concert-transportation-services-in-nyc-group-amp-vip-event-travel",
         statusCode: 301,
       },
       {
@@ -517,25 +517,15 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
 
-      // These specific /post URLs MUST be before /post/:slug
-      {
-        source: "/post/corporate-and-hotel-transfers-in-nyc-professional-airport-transportation-for-business-travelers-and",
-        destination: "/corporate-transportation-service-with-driver-in-new-york",
-        statusCode: 301,
-      },
-      {
-        source: "/post/how-to-arrange-transportation-for-funeral-guests-in-new-york",
-        destination: "/blog/how-to-arrange-transportation-for-funeral-guests-in-new-york",
-        statusCode: 301,
-      },
+      // Explicit /post/* redirects to verified 200 destinations (no blind /post/:slug -> 404 wildcard)
       {
         source: "/how-to-arrange-transportation-for-funeral-guests-in-new-york",
         destination: "/blog/how-to-arrange-transportation-for-funeral-guests-in-new-york",
         statusCode: 301,
       },
       {
-        source: "/post/how-to-plan-corporate-roadshow-new-york-city",
-        destination: "/blog/how-to-plan-corporate-roadshow-new-york-city",
+        source: "/post/corporate-and-hotel-transfers-in-nyc-professional-airport-transportation-for-business-travelers-and",
+        destination: "/corporate-transportation-service-with-driver-in-new-york",
         statusCode: 301,
       },
       {
@@ -559,34 +549,124 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
-        // Legacy post URL for wine tasting tours → current canonical blog article
-        source: "/post/the-10-best-wine-tasting-tours-in-new-york",
-        destination: "/blog/the-10-best-wine-tasting-tours-in-new-york",
-        statusCode: 301,
-      },
-      {
-        // Legacy post URL for sprinter rental cost → current canonical blog article
-        source: "/post/how-much-does-it-cost-to-rent-a-sprinter-van-in-new-york",
-        destination: "/blog/how-much-does-it-cost-to-rent-a-sprinter-van-in-new-york",
-        statusCode: 301,
-      },
-      {
         source: "/post/september-2025-at-the-united-nations-in-new-york-key-global-events-and-luxury-transportation-option",
         destination: "/blog/september-united-nations-new-york-key-global-events-luxury-transportation",
-        permanent: true,
+        statusCode: 301,
+      },
+      {
+        source: "/post/september-2026-united-nations-new-york-key-global-events-luxury-transportation",
+        destination: "/blog/september-united-nations-new-york-key-global-events-luxury-transportation",
+        statusCode: 301,
       },
       {
         source: "/post/the-best-sprinter-van-service-in-new-york-whit-driver",
         destination: "/sprinter-van-rental-with-driver-new-york-nyc",
-        permanent: true,
-      },
-
-      // Legacy WordPress post URL structure (/post/:slug) to current blog guide path.
-      {
-        source: "/post/:slug",
-        destination: "/blog/:slug",
         statusCode: 301,
       },
+      {
+        source: "/post/christmas-lights-tour-in-new-york-city-see-the-magic-from-a-sprinter-van",
+        destination: "/blog/christmas-lights-tour-in-new-york-city",
+        statusCode: 301,
+      },
+      {
+        source: "/post/exploring-art-and-culture-the-best-museums-to-visit-as-a-group-in-new-york",
+        destination: "/blog/best-museums-in-new-york-for-groups",
+        statusCode: 301,
+      },
+      {
+        source: "/post/best-october-events-in-nyc-amp-how-to-get-there-in-a-mercedes-benz-sprinter-van",
+        destination: "/blog/best-october-events-in-new-york-city",
+        statusCode: 301,
+      },
+      {
+        source: "/post/what-are-the-best-wine-tours-from-new-york",
+        destination: "/blog/the-10-best-wine-tasting-tours-in-new-york",
+        statusCode: 301,
+      },
+      {
+        source: "/post/the-best-wine-tours-in-long-island",
+        destination: "/wine-tours-transportation-service-from-new-york",
+        statusCode: 301,
+      },
+      {
+        source: "/post/10-reasons-why-you-should-choose-a-sprinter-van-for-your-next-trip-to-new-york",
+        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        statusCode: 301,
+      },
+      {
+        source: "/post/top-destinations-to-visit-in-a-sprinter-van-in-new-york",
+        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        statusCode: 301,
+      },
+      {
+        source: "/post/discovering-what-to-do-in-new-york-in-a-unique-way-enhance-your-adventure-with-a-sprinter-van",
+        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        statusCode: 301,
+      },
+      {
+        source: "/post/group-adventures-discover-our-sprinter-van-rental-service-in-new-york",
+        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        statusCode: 301,
+      },
+      {
+        source: "/post/sprinter-van-rental-service-for-funeral-transportation-by-ny-travel-limo",
+        destination: "/funeral-transportation-services-nyc-dignified-professional",
+        statusCode: 301,
+      },
+      {
+        source: "/post/brewery-tours-transportation-from-new-york",
+        destination: "/group-transportation-in-new-york-near-me",
+        statusCode: 301,
+      },
+      {
+        source: "/post/airport-transportation-services-in-new-york-what-are-your-options",
+        destination: "/airport-transportation-services-in-nyc-with-professional-chauffeurs",
+        statusCode: 301,
+      },
+      {
+        source: "/post/transportation-to-cruise-terminals-from-nyc-airports-your-guide-for-group-transfers",
+        destination: "/cruise-terminal-transportation-services-in-new-york-with-driver",
+        statusCode: 301,
+      },
+      {
+        source: "/post/the-best-van-transportation-companies-in-new-york-find-the-one-that-suits-your-needs-best",
+        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        statusCode: 301,
+      },
+      {
+        source: "/post/group-adventures-route-from-new-york-to-atlantic-city-rent-a-sprinter-van-and-enjoy-the-journey",
+        destination: "/group-transportation-in-new-york-near-me",
+        statusCode: 301,
+      },
+      // Legacy /post/<slug> -> /blog/<slug> restricted strictly to existing 200 blog articles
+      ...(
+        [
+          "choosing-between-a-sprinter-van-suv-and-limousine",
+          "planning-an-airport-transfer-in-new-york",
+          "planning-group-transportation-in-nyc",
+          "the-10-best-wine-tasting-tours-in-new-york",
+          "how-much-does-it-cost-to-rent-a-sprinter-van-in-new-york",
+          "rent-mercedes-benz-sprinter-van-in-new-york-everything-you-need-to-know",
+          "best-plans-for-groups-in-new-york-and-how-to-get-there-easily",
+          "christmas-lights-tour-in-new-york-city",
+          "best-museums-in-new-york-for-groups",
+          "best-rooftops-in-new-york-for-groups",
+          "best-october-events-in-new-york-city",
+          "exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
+          "how-to-plan-corporate-roadshow-new-york-city",
+          "how-to-arrange-transportation-for-funeral-guests-in-new-york",
+          "nyc-world-cup-transportation-guide",
+          "concert-transportation-services-in-nyc-group-amp-vip-event-travel",
+          "september-united-nations-new-york-key-global-events-luxury-transportation",
+          "thanksgiving-parade-transportation-nyc",
+          "sprinter-van-transportation-service-in-new-york-at-the-best-price",
+          "celebrate-your-wedding-with-a-sprinter-van-rental-the-ultimate-transportation-experience",
+        ] as const
+      ).map((slug) => ({
+        source: `/post/${slug}`,
+        destination: `/blog/${slug}`,
+        statusCode: 301,
+      })),
 
       // Legacy language and malformed internal link
       {
@@ -684,15 +764,15 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
-        // Legacy blog category → current blog page
+        // Legacy blog category → airport transportation service page
         source: "/blog/categories/airport-limos",
-        destination: "/blog",
+        destination: "/airport-transportation-services-in-nyc-with-professional-chauffeurs",
         statusCode: 301,
       },
       {
-        // Legacy blog post → current blog page
+        // Legacy business travel guide → corporate transportation service page
         source: "/the-ultimate-guide-to-business-travel-in-new-york",
-        destination: "/blog",
+        destination: "/corporate-transportation-service-with-driver-in-new-york",
         statusCode: 301,
       },
       {
@@ -752,7 +832,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/10-reasons-why-you-should-choose-a-sprinter-van-for-your-next-trip-to-new-york",
-        destination: "/blog",
+        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
         statusCode: 301,
       },
       {
@@ -762,33 +842,33 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/blog/best-october-events-in-nyc-amp-how-to-get-there-in-a-mercedes-benz-sprinter-van",
-        destination: "/blog",
+        destination: "/blog/best-october-events-in-new-york-city",
         statusCode: 301,
       },
       {
         source: "/nylimo/airport-transportation-services-in-new-york-what-are-your-options",
         destination: "/airport-transportation-services-in-nyc-with-professional-chauffeurs",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/blog/categories/funeral-transportation-guides",
         destination: "/blog/how-to-arrange-transportation-for-funeral-guests-in-new-york",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/blog/exploring-art-and-culture-the-best-museums-to-visit-as-a-group-in-new-york",
         destination: "/blog/best-museums-in-new-york-for-groups",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/nylimo/the-best-wine-tours-in-long-island",
         destination: "/wine-tours-transportation-service-from-new-york",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/reservations-:num(\\d+)",
         destination: "https://reservation.nytravellimo.com/",
-        permanent: true,
+        statusCode: 301,
       },
       ...(
         [
@@ -812,7 +892,7 @@ const nextConfig: NextConfig = {
       ).map((baseSlug) => ({
         source: `/${baseSlug}-:num(\\d+)`,
         destination: `/${baseSlug}`,
-        permanent: true,
+        statusCode: 301,
       })),
     ];
   },
