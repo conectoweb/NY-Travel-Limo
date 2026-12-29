@@ -638,6 +638,16 @@ const nextConfig: NextConfig = {
         destination: "/group-transportation-in-new-york-near-me",
         statusCode: 301,
       },
+      {
+        source: "/post/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
+        destination: "/blog/best-rooftops-in-new-york-for-groups",
+        statusCode: 301,
+      },
+      {
+        source: "/blog/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
+        destination: "/blog/best-rooftops-in-new-york-for-groups",
+        statusCode: 301,
+      },
       // Legacy /post/<slug> -> /blog/<slug> restricted strictly to existing 200 blog articles
       ...(
         [
@@ -652,7 +662,6 @@ const nextConfig: NextConfig = {
           "best-museums-in-new-york-for-groups",
           "best-rooftops-in-new-york-for-groups",
           "best-october-events-in-new-york-city",
-          "exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
           "how-to-plan-corporate-roadshow-new-york-city",
           "how-to-arrange-transportation-for-funeral-guests-in-new-york",
           "nyc-world-cup-transportation-guide",
@@ -777,12 +786,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
-        destination: "/blog/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
+        destination: "/blog/best-rooftops-in-new-york-for-groups",
         statusCode: 301,
       },
       {
         source: "/nylimo/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
-        destination: "/blog/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
+        destination: "/blog/best-rooftops-in-new-york-for-groups",
         statusCode: 301,
       },
       {

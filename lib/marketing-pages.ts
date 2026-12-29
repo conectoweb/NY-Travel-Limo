@@ -136,7 +136,7 @@ export const marketingPages: Record<string, ContentPageData> = {
       {
         heading: "4. Pricing, Tolls, Payments & Billing",
         paragraphs: [
-          "**What is included in the quoted price?** Base quotes cover the private vehicle, TLC-licensed chauffeur, and fuel. Major NYC bridge and tunnel tolls, airport access fees, and chauffeur gratuity can be itemized in advance for transparent, all-inclusive corporate billing.",
+          "**What is included in the quoted price?** Base quotes cover the private vehicle, TLC-licensed chauffeur, and fuel. Major NYC bridge and tunnel tolls, airport access fees, and the standard 20% chauffeur gratuity can be itemized in advance for transparent, all-inclusive corporate billing.",
           "**What payment methods do you accept?** We accept all major credit cards (Visa, MasterCard, American Express, Discover) through our secure online payment system. Corporate accounts with consolidated monthly invoicing are available upon credit approval.",
         ],
       },

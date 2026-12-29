@@ -246,6 +246,8 @@ export default function DetailPage({ page }: { page: DetailPageContent }) {
               <div className="aspect-video w-full overflow-hidden rounded-2xl bg-brand-dark shadow-lg">
                 <YouTubeFacade
                   embedUrl="https://www.youtube-nocookie.com/embed/bvVhjvuMQyk?rel=0&modestbranding=1&start=0"
+                  posterAlt="Mercedes-Benz Sprinter van interior and exterior tour in New York City"
+                  posterSrc="/images/gallery/sprinter-van-rental-with-driver-in-new-york-nyc-video-poster.jpg"
                   title="Mercedes-Benz Sprinter Van Rental with Driver in New York City | NY Travel Limo"
                 />
               </div>

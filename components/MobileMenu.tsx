@@ -3,13 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { PhoneLinks, useHidePhoneNumbers } from "@/components/PhoneLinks";
-
-type NavigationItem = {
-  label: string;
-  href: string;
-  emphasized?: boolean;
-  menu?: { label: string; href: string }[];
-};
+import type { NavigationItem } from "@/lib/navigation";
 
 export default function MobileMenu({ navigation }: { navigation: NavigationItem[] }) {
   const [open, setOpen] = useState(false);
@@ -71,14 +65,14 @@ export default function MobileMenu({ navigation }: { navigation: NavigationItem[
         )}
       </button>
 
-      <div
-        id="mobile-navigation"
-        hidden={!open}
-        className="absolute right-0 top-[calc(100%+0.75rem)] z-50 max-h-[calc(100svh-8.5rem)] w-[min(22rem,calc(100vw-2.5rem))] overflow-y-auto rounded-b-2xl border-t-[3px] border-brand-secondary bg-brand-accent p-5 text-white shadow-xl"
-        onClick={(event) => {
-          if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
-        }}
-      >
+      {open && (
+        <div
+          id="mobile-navigation"
+          className="absolute right-0 top-[calc(100%+0.75rem)] z-50 max-h-[calc(100svh-8.5rem)] w-[min(22rem,calc(100vw-2.5rem))] overflow-y-auto rounded-b-2xl border-t-[3px] border-brand-secondary bg-brand-accent p-5 text-white shadow-xl"
+          onClick={(event) => {
+            if (event.target instanceof Element && event.target.closest("a")) setOpen(false);
+          }}
+        >
           <nav aria-label="Mobile navigation">
             <ul className="space-y-1">
               {navigation.map((item) => {
@@ -123,8 +117,8 @@ export default function MobileMenu({ navigation }: { navigation: NavigationItem[
                         </>
                       )}
                     </div>
-                    {item.menu && (
-                      <ul id={`mobile-submenu-${item.label.toLowerCase()}`} hidden={!expanded} className="ml-3 border-l border-brand-secondary/50 py-1 pl-3">
+                    {item.menu && expanded && (
+                      <ul id={`mobile-submenu-${item.label.toLowerCase()}`} className="ml-3 border-l border-brand-secondary/50 py-1 pl-3">
                         {item.menu.map((link) => (
                           <li key={link.href}>
                             <a
@@ -150,7 +144,8 @@ export default function MobileMenu({ navigation }: { navigation: NavigationItem[
               <PhoneLinks compact />
             </div>
           )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
