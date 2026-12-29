@@ -170,6 +170,8 @@ export default function ServiceLanding({
             <div className="aspect-video w-full overflow-hidden rounded-2xl bg-brand-dark shadow-lg">
               <YouTubeFacade
                 embedUrl="https://www.youtube-nocookie.com/embed/bvVhjvuMQyk?rel=0&modestbranding=1&start=0"
+                posterAlt="Mercedes-Benz Sprinter van interior and exterior tour in New York City"
+                posterSrc="/images/gallery/sprinter-van-rental-with-driver-in-new-york-nyc-video-poster.jpg"
                 title="Mercedes-Benz Sprinter Van Rental with Driver in New York City | NY Travel Limo"
               />
             </div>
@@ -320,31 +322,17 @@ export default function ServiceLanding({
         >
           <div className="mx-auto grid max-w-content gap-10 lg:grid-cols-2 lg:items-center lg:gap-14">
             <div>
-              <p className="eyebrow mb-3 text-brand-secondary">GROUP TRANSPORTATION</p>
+              <p className="eyebrow mb-3 text-brand-secondary">VEHICLE SNAPSHOT</p>
               <h2
                 className="section-heading text-3xl font-extrabold sm:text-4xl lg:text-[2.6rem] leading-[1.1] text-brand-dark"
                 id="sprinter-14-passenger-van-nyc"
               >
-                14-Passenger Sprinter Van Rental With Driver in NYC
+                14-Passenger Cabin &amp; Luggage Quick Specs
               </h2>
-              <div className="mt-5 space-y-4 text-base leading-7 text-brand-muted">
-                <p>
-                  NY Travel Limo provides premier, chauffeur-driven Mercedes-Benz Sprinter van transportation across New York City and New Jersey for groups of up to 14 passengers. We operate strictly as a professional chauffeur service—self-drive rentals are not offered. Whether organizing private{" "}
-                  <a className="text-link" href="/airport-transportation-services-in-nyc-with-professional-chauffeurs">airport transfers</a>,{" "}
-                  <a className="text-link" href="/corporate-transportation-service-with-driver-in-new-york">corporate transportation</a>,{" "}
-                  <a className="text-link" href="/roadshow-transportation-nyc">corporate roadshows</a>,{" "}
-                  <a className="text-link" href="/luxury-wedding-transportation-in-nyc-with-chauffeur-driven-sprinter-vans">wedding guest shuttles</a>, or coordinated{" "}
-                  <a className="text-link" href="/group-transportation-in-new-york-near-me">group transportation</a>, our high-roof passenger vans keep everyone traveling together comfortably on a synchronized schedule.
-                </p>
-                <p>
-                  Every ride is operated by an experienced, licensed professional chauffeur in a private, meticulously maintained vehicle. We provide full service coverage across Manhattan, Brooklyn, Queens, the Bronx, Staten Island, and New Jersey, with coordinated private pickups and transfers to John F. Kennedy International (JFK), LaGuardia (LGA), and Newark Liberty (EWR) airports.
-                </p>
-                <p className="text-sm font-medium text-brand-dark">
-                  Seating configurations and rear cargo capacity depend on passenger headcount. For baseline pricing guidance, review our{" "}
-                  <a className="text-link" href="/rates">NYC transportation rates</a>, or share your schedule, passenger count, and luggage details in our{" "}
-                  <a className="text-link" href="/contact-us">online quote form</a> to receive an all-inclusive quote.
-                </p>
-              </div>
+              <p className="mt-4 text-base leading-7 text-brand-muted">
+                High-roof walk-in interior for up to 14 passengers with a partitioned rear cargo hold for 10–14 checked suitcases. Check baseline pricing on our{" "}
+                <a className="text-link" href="/rates">rates page</a> or send your itinerary for an exact multi-stop or airport quote.
+              </p>
 
               <div className="mt-6 rounded-xl border border-brand-primary/15 bg-white p-5 shadow-sm sm:p-6">
                 <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-brand-secondary">

@@ -5,36 +5,8 @@ import Image from "next/image";
 import { PhoneLinks, useHidePhoneNumbers } from "@/components/PhoneLinks";
 import MobileMenu from "@/components/MobileMenu";
 import NavigationLinks from "@/components/NavigationLinks";
+import { mobileNavigation } from "@/lib/navigation";
 import { reservationUrl } from "@/lib/site-links";
-
-const mobileNavigation = [
-  { label: "Home", href: "/" },
-  {
-    label: "Services",
-    href: "/services",
-    menu: [
-      { label: "Airport Transportation", href: "/airport-transportation-services-in-nyc-with-professional-chauffeurs" },
-      { label: "Sprinter Van Rental with Driver", href: "/sprinter-van-rental-with-driver-new-york-nyc" },
-      { label: "Corporate Transportation", href: "/corporate-transportation-service-with-driver-in-new-york" },
-      { label: "Group Transportation", href: "/group-transportation-in-new-york-near-me" },
-      { label: "Hourly Transportation", href: "/transportation-by-hours-in-new-york" },
-      { label: "Point-to-Point Transportation", href: "/point-to-point-transportation-service-in-new-york" },
-    ],
-  },
-  {
-    label: "Fleet",
-    href: "/fleet",
-    menu: [
-      { label: "Sprinter Vans", href: "/sprinter-van-rental-with-driver-new-york-nyc" },
-      { label: "SUVs", href: "/luxury-suv-rental-nyc" },
-      { label: "Limousines", href: "/lincoln-stretch-limo-rental-nyc" },
-    ],
-  },
-  { label: "Rates", href: "/rates" },
-  { label: "Contact Us", href: "/contact-us" },
-  { label: "Blog", href: "/blog" },
-  { label: "Reservation Now", href: reservationUrl, emphasized: true },
-];
 
 export function QuoteLink({
   className = "",

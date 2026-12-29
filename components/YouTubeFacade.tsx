@@ -3,12 +3,15 @@
 import Image from "next/image";
 import { useState } from "react";
 
+const DEFAULT_POSTER_SRC =
+  "/images/gallery/sprinter-van-rental-with-driver-in-new-york-nyc-video-poster.jpg";
+
 export default function YouTubeFacade({
   embedUrl,
   title,
-  posterSrc,
+  posterSrc = DEFAULT_POSTER_SRC,
   posterAlt,
-  loading = "eager",
+  loading = "lazy",
 }: {
   embedUrl: string;
   title: string;
@@ -16,16 +19,13 @@ export default function YouTubeFacade({
   posterAlt?: string;
   loading?: "lazy" | "eager";
 }) {
-  const shouldUsePosterFacade = Boolean(posterSrc);
-  const [activated, setActivated] = useState(!shouldUsePosterFacade);
+  const [activated, setActivated] = useState(false);
 
   if (activated) {
     const separator = embedUrl.includes("?") ? "&" : "?";
-    const activeUrl = shouldUsePosterFacade
-      ? embedUrl.includes("autoplay=")
-        ? embedUrl.replace(/autoplay=[01]/, "autoplay=1")
-        : `${embedUrl}${separator}autoplay=1`
-      : embedUrl;
+    const activeUrl = embedUrl.includes("autoplay=")
+      ? embedUrl.replace(/autoplay=[01]/, "autoplay=1")
+      : `${embedUrl}${separator}autoplay=1`;
 
     return (
       <iframe
@@ -47,16 +47,14 @@ export default function YouTubeFacade({
       onClick={() => setActivated(true)}
       type="button"
     >
-      {posterSrc && (
-        <Image
-          alt={posterAlt ?? title}
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
-          fill
-          loading="lazy"
-          sizes="(max-width: 1023px) 100vw, 55vw"
-          src={posterSrc}
-        />
-      )}
+      <Image
+        alt={posterAlt ?? title}
+        className="object-cover transition-transform duration-500 group-hover:scale-105"
+        fill
+        loading="lazy"
+        sizes="(max-width: 1023px) 100vw, 55vw"
+        src={posterSrc}
+      />
       <span
         aria-hidden="true"
         className="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/15"

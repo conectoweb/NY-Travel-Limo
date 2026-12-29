@@ -301,29 +301,8 @@ export default function RatesPage() {
             <RateFeature
               id="weddings"
               eyebrow="Within the five boroughs"
-              title="Wedding Packages"
-              description="Three-hour packages for wedding transportation, with the listed price for each additional hour."
-              images={[vehicleImages.limousine, vehicleImages.sprinter]}
-              reverse
-            >
-              <PackageList />
-            </RateFeature>
-
-            <RateFeature
-              id="bachelor-bachelorette"
-              eyebrow="Within the five boroughs"
-              title="Bachelor and Bachelorette Packages"
-              description="Three-hour event packages for bachelor and bachelorette transportation."
-              images={[vehicleImages.limousine, vehicleImages.sprinter]}
-            >
-              <PackageList />
-            </RateFeature>
-
-            <RateFeature
-              id="sweet-sixteen"
-              eyebrow="Within the five boroughs"
-              title="Sweet Sixteen Packages"
-              description="Three-hour event packages for Sweet Sixteen transportation."
+              title="Weddings & Special Event Packages (3-Hour)"
+              description="Three-hour chauffeur-driven packages within the five NYC boroughs for weddings, bachelor and bachelorette parties, and Sweet Sixteen celebrations, with the listed rate for each additional hour."
               images={[vehicleImages.limousine, vehicleImages.sprinter]}
               reverse
             >
@@ -393,7 +372,7 @@ export default function RatesPage() {
                 <div className="rounded-xl border border-brand-primary/10 bg-white p-6 shadow-sm">
                   <h3 className="text-lg font-bold text-brand-dark">Gratuity &amp; Overtime</h3>
                   <p className="mt-2 text-sm leading-6 text-brand-muted">
-                    Industry-standard chauffeur gratuity (15–20%) can be included in your upfront invoice for seamless corporate expense accounting.
+                    A standard 20% chauffeur gratuity applies to all reservations and can be itemized in your upfront invoice for seamless corporate expense accounting.
                   </p>
                 </div>
               </div>
