@@ -98,6 +98,12 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
+        // Old /nytravellimo path → current homepage.
+        source: "/nytravellimo",
+        destination: "/",
+        statusCode: 301,
+      },
+      {
         // Old Mercedes-Benz Sprinter van page → current Sprinter van service page.
         source: "/mercedes-benz-sprinter-van-rental-in-new-york",
         destination: "/sprinter-van-rental-with-driver-new-york-nyc",
@@ -465,10 +471,30 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
 
-      // Old blog URLs with no equivalent article
+      // Old blog URLs redirected to their current canonical destinations
       {
         source: "/blog/discovering-what-to-do-in-new-york-in-a-unique-way-enhance-your-adventure-with-a-sprinter-van",
-        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        destination: "/blog/unique-things-to-do-in-new-york",
+        statusCode: 301,
+      },
+      {
+        source: "/discovering-what-to-do-in-new-york-in-a-unique-way-enhance-your-adventure-with-a-sprinter-van",
+        destination: "/blog/unique-things-to-do-in-new-york",
+        statusCode: 301,
+      },
+      {
+        source: "/nylimo/discovering-what-to-do-in-new-york-in-a-unique-way-enhance-your-adventure-with-a-sprinter-van",
+        destination: "/blog/unique-things-to-do-in-new-york",
+        statusCode: 301,
+      },
+      {
+        source: "/ny-travel-limo/discovering-what-to-do-in-new-york-in-a-unique-way-enhance-your-adventure-with-a-sprinter-van",
+        destination: "/blog/unique-things-to-do-in-new-york",
+        statusCode: 301,
+      },
+      {
+        source: "/nytravellimo/discovering-what-to-do-in-new-york-in-a-unique-way-enhance-your-adventure-with-a-sprinter-van",
+        destination: "/blog/unique-things-to-do-in-new-york",
         statusCode: 301,
       },
       {
@@ -600,7 +626,7 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/post/discovering-what-to-do-in-new-york-in-a-unique-way-enhance-your-adventure-with-a-sprinter-van",
-        destination: "/sprinter-van-rental-with-driver-new-york-nyc",
+        destination: "/blog/unique-things-to-do-in-new-york",
         statusCode: 301,
       },
       {
@@ -644,6 +670,11 @@ const nextConfig: NextConfig = {
         statusCode: 301,
       },
       {
+        source: "/post/ryder-cup-2025-at-bethpage-black-everything-you-need-to-know-about-the-most-anticipated-golf-tourna",
+        destination: "/blog",
+        statusCode: 301,
+      },
+      {
         source: "/blog/exploring-the-heights-of-new-york-the-best-rooftops-and-stylish-arrivals",
         destination: "/blog/best-rooftops-in-new-york-for-groups",
         statusCode: 301,
@@ -670,6 +701,7 @@ const nextConfig: NextConfig = {
           "thanksgiving-parade-transportation-nyc",
           "sprinter-van-transportation-service-in-new-york-at-the-best-price",
           "celebrate-your-wedding-with-a-sprinter-van-rental-the-ultimate-transportation-experience",
+          "unique-things-to-do-in-new-york",
         ] as const
       ).map((slug) => ({
         source: `/post/${slug}`,
