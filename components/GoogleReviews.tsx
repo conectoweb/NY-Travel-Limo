@@ -1,3 +1,5 @@
+import GoogleReviewsGrid from "@/components/GoogleReviewsGrid";
+
 type GooglePlaceReview = {
   rating?: number;
   text?: { text?: string };
@@ -48,7 +50,16 @@ export default async function GoogleReviews() {
     }
 
     const place = (await response.json()) as GooglePlaceResponse;
-    const reviews = (place.reviews ?? []).slice(0, 3);
+    const reviews = (place.reviews ?? []).slice(0, 3).map((review, index) => ({
+      id: `${review.authorAttribution?.uri ?? "review"}-${index}`,
+      rating: typeof review.rating === "number" ? review.rating : 0,
+      text: review.text?.text ?? "",
+      relativePublishTimeDescription:
+        review.relativePublishTimeDescription ?? "",
+      authorName: review.authorAttribution?.displayName ?? "Google user",
+      authorUri: review.authorAttribution?.uri ?? null,
+      authorPhotoUri: review.authorAttribution?.photoUri ?? null,
+    }));
 
     if (
       typeof place.rating !== "number" ||
@@ -83,71 +94,10 @@ export default async function GoogleReviews() {
             </p>
           </div>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {reviews.map((review, index) => {
-              const stars = Math.max(
-                0,
-                Math.min(5, Math.round(review.rating ?? 0)),
-              );
-
-              return (
-                <article
-                  key={`${review.authorAttribution?.uri ?? "review"}-${index}`}
-                  className="rounded-2xl border border-[#dcbb5c]/40 bg-white p-6 text-brand-dark shadow-sm"
-                >
-                  <div className="flex items-center gap-3">
-                    {review.authorAttribution?.photoUri ? (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img
-                        src={review.authorAttribution.photoUri}
-                        alt=""
-                        width={48}
-                        height={48}
-                        className="h-12 w-12 rounded-full object-cover"
-                        referrerPolicy="no-referrer"
-                      />
-                    ) : null}
-
-                    <div>
-                      {review.authorAttribution?.uri ? (
-                        <a
-                          href={review.authorAttribution.uri}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="font-bold underline decoration-[#dcbb5c] underline-offset-4"
-                        >
-                          {review.authorAttribution.displayName ?? "Google user"}
-                        </a>
-                      ) : (
-                        <p className="font-bold">
-                          {review.authorAttribution?.displayName ?? "Google user"}
-                        </p>
-                      )}
-
-                      <p className="text-sm text-brand-muted">
-                        {review.relativePublishTimeDescription ?? ""}
-                      </p>
-                    </div>
-                  </div>
-
-                  <p
-                    className="mt-4 text-[#b58a22]"
-                    aria-label={`${stars} out of 5 stars`}
-                  >
-                    {"★".repeat(stars)}
-                    {"☆".repeat(5 - stars)}
-                  </p>
-
-                  {review.text?.text ? (
-                    <p className="mt-3 whitespace-pre-line leading-7 text-brand-dark">
-                      {review.text.text}
-                    </p>
-                  ) : null}
-                </article>
-              );
-            })}
-          </div>
-
+          <GoogleReviewsGrid
+            reviews={reviews}
+            googleMapsUri={place.googleMapsUri ?? null}
+          />
           {place.googleMapsUri ? (
             <div className="mt-8 text-center">
               <a
